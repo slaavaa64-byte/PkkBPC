@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b62d6">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Протокол массивной трансфузии — КР 2025</title>
+<style>
+:root{--bg:#f4f6f9;--card:#ffffff;--text:#18202b;--muted:#5c6875;--accent:#0b62d6;--accent2:#084aa8;--border:#d8e0e8;--res:#eaf3ff}
+[data-theme="dark"]{--bg:#12161d;--card:#1b222b;--text:#e7edf4;--muted:#9aa6b3;--accent:#5aa9ff;--accent2:#8cc2ff;--border:#2a3542;--res:#16283d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;line-height:1.5}
+header{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;border-bottom:1px solid var(--border)}
+header a{color:var(--muted);text-decoration:none;font-size:14px}
+.theme-btn{background:none;border:1px solid var(--border);border-radius:8px;padding:6px 10px;cursor:pointer;font-size:16px}
+main{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:1.35rem;margin:12px 0}
+h2{font-size:1.05rem;margin:22px 0 10px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:16px}
+label{display:block;margin:12px 0 4px;font-weight:600;font-size:14px}
+select,input{width:100%;padding:9px 10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font-size:15px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+button{padding:10px 16px;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--text);cursor:pointer;font-size:14px}
+.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+[data-theme="dark"] .primary{color:#0b1220}
+.result{display:none;margin-top:14px;padding:12px;border-radius:10px;background:var(--res);border:1px solid var(--border)}
+.info{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 16px;font-size:14px;color:var(--muted)}
+.info b{color:var(--text)}
+.disclaimer{font-size:12px;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+@media(max-width:560px){.grid2{grid-template-columns:1fr}}
+.foot{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+</style>
+</head>
+<body>
+<header><a href="index.html">&#8592; Все калькуляторы</a><button class="theme-btn" onclick="toggleTheme()" aria-label="Сменить тему">&#127769;</button></header>
+<main data-calc="mtp">
+<h1>Протокол массивной трансфузии — КР 2025</h1>
+<div class="card">
+<p style="margin:4px 0 8px;color:var(--muted);font-size:14px">По клиническим рекомендациям «Послеродовое кровотечение» (Минздрав РФ, 2025, ID 119_3): показания к протоколу, стартовые дозы компонентов крови, транексамовая кислота и контроль целевых показателей гемостаза.</p>
+
+<div class="grid2">
+<div><label for="wt">Масса тела, кг</label><input type="number" id="wt" min="35" step="0.5"></div>
+<div><label for="loss">Кровопотеря, мл</label><input type="number" id="loss" min="0" step="10"></div>
+<div><label for="hr">ЧСС, в мин</label><input type="number" id="hr" min="30" step="1"></div>
+<div><label for="sbp">Систолическое АД, мм рт. ст.</label><input type="number" id="sbp" min="40" step="1"></div>
+</div>
+
+<label for="lab">Лабораторный контроль гемостаза доступен?</label>
+<select id="lab"><option value="">&#8212; выбрать &#8212;</option><option value="0">Нет (эмпирический ПМТ)</option><option value="1">Да (контролируемый ПМТ)</option></select>
+
+<div class="sub">Лабораторные показатели</div>
+<div class="grid2">
+<div><label for="hb">Гемоглобин, г/л</label><input type="number" id="hb" min="20" step="1"></div>
+<div><label for="plt">Тромбоциты, ×10⁹/л</label><input type="number" id="plt" min="1" step="1"></div>
+<div><label for="fib">Фибриноген, г/л</label><input type="number" id="fib" min="0.1" step="0.1"></div>
+<div><label for="inr">ПТВ/АЧТВ, кратность нормы</label><input type="number" id="inr" min="0.5" step="0.1"></div>
+</div>
+
+<div class="btns">
+<button class="primary" onclick="calc()">Рассчитать</button>
+<button onclick="saveResult()">Сохранить результат</button>
+<button onclick="resetForm()">Сбросить</button>
+</div>
+<div id="result" class="result"></div>
+</div>
+<div class="info">
+<b>Соотношение компонентов при эмпирическом ПМТ:</b> донорские эритроциты : СЗП : тромбоконцентрат : криопреципитат = <b>1:1:1:1</b> (эффективные лечебные дозы). Старт — 4 дозы эритроцитов.<br>
+<b>Контролируемый ПМТ</b> (при мониторинге гемостаза / РОТЭМ-ТЭГ): компоненты крови по критическому снижению конкретных параметров.<br>
+<b>Целевые показатели терапии:</b> Hb &gt; 70 г/л; тромбоциты &gt; 50×10⁹/л; ПТВ и АЧТВ ≤ 1,5 нормы; фибриноген &gt; 2 г/л.<br>
+<b>Дозы:</b> СЗП ≥ 15–20 мл/кг; криопреципитат — 1 доза на 5 кг массы тела при фибриногене &lt; 2 г/л (даже при нормальных ПТВ/АЧТВ); транексамовая кислота 15 мг/кг (в среднем 1000 мг) в/в за 10 минут, при продолжающемся кровотечении до 4000 мг, повтор через 8 ч; инфузия кристаллоидами/коллоидами до 30 мл/кг, коллоиды — не более 1000 мл, соотношение ИТТ к кровопотере 1:1.<br>
+<b>Сроки:</b> решение о хирургическом вмешательстве при кровопотере &gt; 25–30% ОЦК — не позднее 20 минут от момента диагностики; введение эритроцитов — не позже 40 минут от постановки диагноза.
+</div>
+<p class="disclaimer">Результат предназначен для справки и не заменяет клиническую оценку.</p>
+</main>
+<script>
+function toggleTheme(){var c=document.documentElement.getAttribute('data-theme');setTheme(c==='dark'?'light':'dark');}
+function setTheme(t){document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('theme',t)}catch(e){}var b=document.querySelector('.theme-btn');if(b)b.textContent=t==='dark'?String.fromCharCode(0x2600,0xFE0F):String.fromCharCode(0x1F319);}
+(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+if(!t)t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';
+document.documentElement.setAttribute('data-theme',t);})();
+window.addEventListener('DOMContentLoaded',function(){var b=document.querySelector('.theme-btn');if(b)b.textContent=document.documentElement.getAttribute('data-theme')==='dark'?String.fromCharCode(0x2600,0xFE0F):String.fromCharCode(0x1F319);});
+function S(id){var el=document.getElementById(id);var v=parseFloat(el.value);return isNaN(v)?0:v;}
+function show(html){var r=document.getElementById('result');r.style.display='block';r.innerHTML=html;}
+function saveResult(){
+ var lines=[];lines.push('Калькулятор: '+document.title);lines.push('Дата: '+new Date().toLocaleString('ru-RU'));lines.push('');
+ document.querySelectorAll('main label').forEach(function(l){
+  var id=l.getAttribute('for');if(!id)return;var el=document.getElementById(id);if(!el)return;
+  if(el.value===''||el.value===undefined)return;
+  var val=el.value;if(el.tagName==='SELECT'&&el.selectedIndex>=0)val=el.options[el.selectedIndex].text;
+  lines.push(l.textContent+': '+val);});
+ var r=document.getElementById('result');
+ if(r&&r.style.display!=='none'){lines.push('');lines.push('Результат:');lines.push(r.innerText);}
+ var blob=new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'});
+ var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+ a.download=new Date().toISOString().slice(0,10)+'-'+(document.querySelector('main').getAttribute('data-calc')||'result')+'.txt';
+ document.body.appendChild(a);a.click();a.remove();
+}
+function resetForm(){document.querySelectorAll('select, input[type=number]').forEach(function(e){e.value='';});var r=document.getElementById('result');r.style.display='none';r.innerHTML='';}
+
+function calc(){
+ var w=S('wt'), l=S('loss'), hr=S('hr'), sbp=S('sbp'), lab=S('lab');
+ var shi=(hr>0&&sbp>0)?hr/sbp:null;
+ var bcc=w>0?w*95:0;
+ var pct=(l>0&&bcc>0)?l/bcc*100:0;
+
+ var start=false, why=[];
+ if(l>=1500){start=true;why.push('кровопотеря ≥ 1500 мл (25–30% ОЦК)');}
+ else if(bcc>0&&pct>=25){start=true;why.push('кровопотеря ≥ 25% ОЦК');}
+ if(shi!==null&&shi>1.0){start=true;why.push('шоковый индекс '+shi.toFixed(2)+' (> 1,0) при продолжающемся кровотечении');}
+
+ var h='<b>'+(start?'Показания к протоколу массивной трансфузии — ЕСТЬ: ':'Показаний к ПМТ по заданным критериям нет; продолжить пошаговый алгоритм остановки кровотечения.')+'</b>';
+ if(start){
+  h+='<ul style="margin:6px 0 0 18px;padding:0">';
+  why.forEach(function(x){h+='<li>'+x+'</li>';});
+  h+='</ul>';
+  if(lab===0) h+='<br>Лаборатория недоступна — <b>эмпирический ПМТ</b>: соотношение эритроциты:СЗП:тромбоконцентрат:криопреципитат = <b>1:1:1:1</b>, старт с <b>4 доз эритроцитов</b>. В ургентной ситуации допустимы эритроциты 0(I) Rh− и СЗП IV группы.';
+  if(lab===1) h+='<br>Лаборатория доступна — <b>контролируемый ПМТ</b>: компоненты крови вводить целенаправленно по критическому снижению параметров ниже (РОТЭМ/ТЭГ уточняют тактику).';
+ }
+ if(w>0){
+  var fzp1=Math.round(w*15), fzp2=Math.round(w*20);
+  var cryo=Math.ceil(w/5);
+  var txa=Math.round(w*15);
+  h+='<br><br><b>Расчет стартовых доз:</b><br>СЗП: <b>'+fzp1+'–'+fzp2+' мл</b> (15–20 мл/кг)<br>Криопреципитат при фибриногене &lt; 2 г/л: <b>'+cryo+' доз</b> (1 доза / 5 кг)<br>Транексамовая кислота: <b>'+txa+' мг</b> в/в за 10 минут (при продолжающемся кровотечении — до 4000 мг, повтор через 8 ч)<br>Инфузия кристаллоидов/коллоидов: <b>'+Math.round(w*30)+' мл</b> (30 мл/кг), коллоиды не более 1000 мл, соотношение ИТТ к кровопотере 1:1';
+  if(l>0&&bcc>0) h+='<br>Кровопотеря: '+Math.round(l)+' мл = '+pct.toFixed(0)+'% ОЦК'+(pct>=25?' — решение о хирургическом вмешательстве не позднее 20 минут от момента диагностики':'');
+ }
+
+ var rows='';
+ if(lab==='1'){
+  function row(name,val,target,action,ok){rows+='<tr><td>'+name+'</td><td>'+(val===null?'—':val)+'</td><td>'+target+'</td><td>'+(ok?'<span style="color:var(--ok)">достигнута</span>':action)+'</td></tr>';}
+  var hb=S('hb'), plt=S('plt'), fib=S('fib'), inr=S('inr');
+  rows='<br><br><b>Целевые показатели и тактика:</b><table style="width:100%;border-collapse:collapse;font-size:13px"><tr style="text-align:left"><th style="padding:4px">Показатель</th><th>Сейчас</th><th>Цель</th><th>Действие</th></tr>';
+  row('Гемоглобин',hb>0?hb+' г/л':null,'&gt; 70 г/л','эритроциты (Hb &lt; 70 г/л — абсолютное показание)',!(hb>0&&hb<=70));
+  row('Тромбоциты',plt>0?plt+'×10⁹/л':null,'&gt; 50×10⁹/л','тромбоконцентрат (&lt; 50; при продолжающемся кровотечении — &lt; 80)',!(plt>0&&plt<50));
+  row('ПТВ/АЧТВ',inr>0?inr+' нормы':null,'≤ 1,5 нормы','СЗП 15–20 мл/кг (может потребоваться &gt; 15 мл/кг)',!(inr>0&&inr>1.5));
+  row('Фибриноген',fib>0?fib+' г/л':null,'&gt; 2 г/л','криопреципитат 1 доза/5 кг',!(fib>0&&fib<2));
+  rows+='</table>';
+ }
+ show(h+rows);
+}
+</script>
+<script>
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  navigator.serviceWorker.register('sw.js').catch(function(){});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b62d6">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Сердечный индекс (СИ)</title>
+<style>
+:root{--bg:#f4f6f9;--card:#ffffff;--text:#18202b;--muted:#5c6875;--accent:#0b62d6;--accent2:#084aa8;--border:#d8e0e8;--res:#eaf3ff}
+[data-theme="dark"]{--bg:#12161d;--card:#1b222b;--text:#e7edf4;--muted:#9aa6b3;--accent:#5aa9ff;--accent2:#8cc2ff;--border:#2a3542;--res:#16283d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;line-height:1.5}
+header{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;border-bottom:1px solid var(--border)}
+header a{color:var(--muted);text-decoration:none;font-size:14px}
+.theme-btn{background:none;border:1px solid var(--border);border-radius:8px;padding:6px 10px;cursor:pointer;font-size:16px}
+main{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:1.35rem;margin:12px 0}
+h2{font-size:1.05rem;margin:22px 0 10px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:16px}
+label{display:block;margin:12px 0 4px;font-weight:600;font-size:14px}
+select,input{width:100%;padding:9px 10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font-size:15px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+button{padding:10px 16px;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--text);cursor:pointer;font-size:14px}
+.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+[data-theme="dark"] .primary{color:#0b1220}
+.result{display:none;margin-top:14px;padding:12px;border-radius:10px;background:var(--res);border:1px solid var(--border)}
+.info{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 16px;font-size:14px;color:var(--muted)}
+.info b{color:var(--text)}
+.disclaimer{font-size:12px;color:var(--muted)}
+.sub{margin:16px 0 2px;font-weight:700;font-size:14px;color:var(--accent2)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+@media(max-width:560px){.grid2{grid-template-columns:1fr}}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:12px}
+.tile{display:block;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px;text-decoration:none;color:var(--text)}
+.tile small{color:var(--muted);display:block;margin-top:4px}
+.foot{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+</style>
+</head>
+<body>
+<header><a href="index.html">&#8592; Все калькуляторы</a><button class="theme-btn" onclick="toggleTheme()" aria-label="Сменить тему">&#127769;</button></header>
+<main data-calc="ci">
+<h1>Сердечный индекс (СИ)</h1>
+<div class="card">
+<label for="h">Рост (см)</label><input type="number" id="h" step="any"><label for="w">Масса (кг)</label><input type="number" id="w" step="any"><label for="co">Сердечный выброс (МОС) (л/мин)</label><input type="number" id="co" step="any">
+<div class="btns">
+<button class="primary" onclick="calc()">Рассчитать</button>
+<button onclick="saveResult()">Сохранить результат</button>
+<button onclick="resetForm()">Сбросить</button>
+</div>
+<div id="result" class="result"></div>
+</div>
+<div class="info">СИ = сердечный выброс / ППТ. ППТ считается по Мостеллеру. Норма 2.5–4.0 л/мин/м²; < 2.5 — гиподинамия (кардиогенный шок), > 4.0 — гиперкинетическое состояние (сепсис, лихорадка).</div>
+<p class="disclaimer">Результат предназначен для справки и не заменяет клиническую оценку.</p>
+</main>
+<script>
+function toggleTheme(){var c=document.documentElement.getAttribute('data-theme');setTheme(c==='dark'?'light':'dark');}
+function setTheme(t){document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('theme',t)}catch(e){}var b=document.querySelector('.theme-btn');if(b)b.textContent=t==='dark'?String.fromCharCode(0x2600,0xFE0F):String.fromCharCode(0x1F319);}
+(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+if(!t)t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';
+document.documentElement.setAttribute('data-theme',t);})();
+window.addEventListener('DOMContentLoaded',function(){var b=document.querySelector('.theme-btn');if(b)b.textContent=document.documentElement.getAttribute('data-theme')==='dark'?String.fromCharCode(0x2600,0xFE0F):String.fromCharCode(0x1F319);});
+function S(id){var el=document.getElementById(id);var v=parseFloat(el.value);return isNaN(v)?0:v;}
+function show(html){var r=document.getElementById('result');r.style.display='block';r.innerHTML=html;}
+function saveResult(){
+ var lines=[];lines.push('Калькулятор: '+document.title);lines.push('Дата: '+new Date().toLocaleString('ru-RU'));lines.push('');
+ document.querySelectorAll('main label').forEach(function(l){
+  var id=l.getAttribute('for');if(!id)return;var el=document.getElementById(id);if(!el)return;
+  if(el.value===''||el.value===undefined)return;
+  var val=el.value;if(el.tagName==='SELECT'&&el.selectedIndex>=0)val=el.options[el.selectedIndex].text;
+  lines.push(l.textContent+': '+val);});
+ var r=document.getElementById('result');
+ if(r&&r.style.display!=='none'){lines.push('');lines.push('Результат:');lines.push(r.innerText);}
+ var blob=new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'});
+ var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+ a.download=new Date().toISOString().slice(0,10)+'-'+(document.querySelector('main').getAttribute('data-calc')||'result')+'.txt';
+ document.body.appendChild(a);a.click();a.remove();
+}
+function resetForm(){document.querySelectorAll('select, input[type=number]').forEach(function(e){e.value='';});var r=document.getElementById('result');r.style.display='none';r.innerHTML='';}
+
+function calc(){
+ var h=S('h'),w=S('w'),co=S('co');
+ if(!h||!w||!co){show('Введите рост, массу и сердечный выброс');return;}
+ var bsa=Math.sqrt(h*w/3600);
+ var ci=co/bsa;
+ var v;
+ if(ci<2.5)v='<b style="color:var(--bad)">гиподинамия</b>';
+ else if(ci<=4)v='нормокинетическое состояние';
+ else v='гиперкинетическое состояние';
+ show('ППТ: '+bsa.toFixed(2)+' м²<br>Сердечный индекс: <b>'+ci.toFixed(2)+' л/мин/м²</b><br>'+v);
+}
+</script>
+<script>
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  navigator.serviceWorker.register('sw.js').catch(function(){});
+}
+</script>
+</body>
+</html>

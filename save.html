@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b62d6">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>SAVE — прогноз на ВА-ЭКМО</title>
+<style>
+:root{--bg:#f4f6f9;--card:#ffffff;--text:#18202b;--muted:#5c6875;--accent:#0b62d6;--accent2:#084aa8;--border:#d8e0e8;--res:#eaf3ff}
+[data-theme="dark"]{--bg:#12161d;--card:#1b222b;--text:#e7edf4;--muted:#9aa6b3;--accent:#5aa9ff;--accent2:#8cc2ff;--border:#2a3542;--res:#16283d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;line-height:1.5}
+header{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;border-bottom:1px solid var(--border)}
+header a{color:var(--muted);text-decoration:none;font-size:14px}
+.theme-btn{background:none;border:1px solid var(--border);border-radius:8px;padding:6px 10px;cursor:pointer;font-size:16px}
+main{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:1.35rem;margin:12px 0}
+h2{font-size:1.05rem;margin:22px 0 10px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:16px}
+label{display:block;margin:12px 0 4px;font-weight:600;font-size:14px}
+select,input{width:100%;padding:9px 10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font-size:15px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+button{padding:10px 16px;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--text);cursor:pointer;font-size:14px}
+.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+[data-theme="dark"] .primary{color:#0b1220}
+.result{display:none;margin-top:14px;padding:12px;border-radius:10px;background:var(--res);border:1px solid var(--border)}
+.info{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 16px;font-size:14px;color:var(--muted)}
+.info b{color:var(--text)}
+.disclaimer{font-size:12px;color:var(--muted)}
+.sub{margin:16px 0 2px;font-weight:700;font-size:14px;color:var(--accent2)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+@media(max-width:560px){.grid2{grid-template-columns:1fr}}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:12px}
+.tile{display:block;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px;text-decoration:none;color:var(--text)}
+.tile small{color:var(--muted);display:block;margin-top:4px}
+.foot{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+</style>
+</head>
+<body>
+<header><a href="index.html">&#8592; Все калькуляторы</a><button class="theme-btn" onclick="toggleTheme()" aria-label="Сменить тему">&#127769;</button></header>
+<main data-calc="save">
+<h1>SAVE — прогноз на ВА-ЭКМО</h1>
+<div class="card">
+<div class="sub">Этиология кардиогенного шока</div><label for="diag">Основной диагноз</label><select id="diag"><option value="">&#8212; выбрать &#8212;</option><option value="3">Миокардит</option><option value="2">Рефрактерная ЖТ/ФЖ</option><option value="3">После трансплантации сердца или лёгких</option><option value="-3">Врождённый порок сердца</option><option value="0">Другие причины</option></select><div class="sub">Антропометрия</div><label for="age">Возраст</label><select id="age"><option value="">&#8212; выбрать &#8212;</option><option value="7">18–38 лет</option><option value="4">39–52 года</option><option value="3">53–62 года</option><option value="0">≥ 63 лет</option></select><label for="weight">Масса тела</label><select id="weight"><option value="">&#8212; выбрать &#8212;</option><option value="1">< 65 кг</option><option value="2">65–89 кг</option><option value="0">≥ 90 кг</option></select><div class="sub">Органная дисфункция до ЭКМО</div><label for="arf">Острая почечная недостаточность</label><select id="arf"><option value="">&#8212; выбрать &#8212;</option><option value="0">Нет</option><option value="-3">Да (креатинин > 132.6 мкмоль/л, с ЗПТ или без)</option></select><label for="crf">Хроническая почечная недостаточность</label><select id="crf"><option value="">&#8212; выбрать &#8212;</option><option value="0">Нет</option><option value="-6">Да (СКФ < 60 мл/мин ≥ 3 мес)</option></select><label for="liver">Печёночная недостаточность</label><select id="liver"><option value="">&#8212; выбрать &#8212;</option><option value="0">Нет</option><option value="-3">Да (билирубин ≥ 33 мкмоль/л или АЛТ/АСТ > 70 Ед/л)</option></select><label for="cns">Дисфункция ЦНС</label><select id="cns"><option value="">&#8212; выбрать &#8212;</option><option value="0">Нет</option><option value="-3">Да (инсульт, энцефалопатия, церебральная эмболия, судорожный синдром)</option></select><label for="hco3">HCO3 перед ЭКМО (худшее за 6 ч)</label><select id="hco3"><option value="">&#8212; выбрать &#8212;</option><option value="0">> 15 ммоль/л</option><option value="-3">≤ 15 ммоль/л</option></select><div class="sub">Респираторные и кардиальные параметры</div><label for="intub">Длительность интубации до ЭКМО</label><select id="intub"><option value="">&#8212; выбрать &#8212;</option><option value="0">≤ 10 ч</option><option value="-2">11–29 ч</option><option value="-4">≥ 30 ч</option></select><label for="pip">Пиковое давление вдоха (PIP) перед ЭКМО</label><select id="pip"><option value="">&#8212; выбрать &#8212;</option><option value="0">> 20 см вод. ст.</option><option value="3">≤ 20 см вод. ст.</option></select><label for="ca">Остановка кровообращения до ЭКМО</label><select id="ca"><option value="">&#8212; выбрать &#8212;</option><option value="0">Нет</option><option value="-2">Да</option></select><label for="dbp">Диастолическое АД перед ЭКМО (худшее за 6 ч)</label><select id="dbp"><option value="">&#8212; выбрать &#8212;</option><option value="0">< 40 мм рт. ст.</option><option value="3">≥ 40 мм рт. ст.</option></select><label for="pp">Пульсовое давление перед ЭКМО (худшее за 6 ч)</label><select id="pp"><option value="">&#8212; выбрать &#8212;</option><option value="0">> 20 мм рт. ст.</option><option value="-2">≤ 20 мм рт. ст.</option></select>
+<div class="btns">
+<button class="primary" onclick="calc()">Рассчитать</button>
+<button onclick="saveResult()">Сохранить результат</button>
+<button onclick="resetForm()">Сбросить</button>
+</div>
+<div id="result" class="result"></div>
+</div>
+<div class="info">SAVE-счёт (Schmidt M et al., Eur Heart J 2015;36:2246–56) для рефрактерного кардиогенного шока на ВА-ЭКМО; не применяется при посткардиотомной дисфункции. Диапазон −35…+17, классы: > 5 — 75%; 1–5 — 58%; −4…0 — 42%; −9…−5 — 30%; ≤ −10 — 18%.</div>
+<p class="disclaimer">Результат предназначен для справки и не заменяет клиническую оценку.</p>
+</main>
+<script>
+function toggleTheme(){var c=document.documentElement.getAttribute('data-theme');setTheme(c==='dark'?'light':'dark');}
+function setTheme(t){document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('theme',t)}catch(e){}var b=document.querySelector('.theme-btn');if(b)b.textContent=t==='dark'?String.fromCharCode(0x2600,0xFE0F):String.fromCharCode(0x1F319);}
+(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+if(!t)t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';
+document.documentElement.setAttribute('data-theme',t);})();
+window.addEventListener('DOMContentLoaded',function(){var b=document.querySelector('.theme-btn');if(b)b.textContent=document.documentElement.getAttribute('data-theme')==='dark'?String.fromCharCode(0x2600,0xFE0F):String.fromCharCode(0x1F319);});
+function S(id){var el=document.getElementById(id);var v=parseFloat(el.value);return isNaN(v)?0:v;}
+function show(html){var r=document.getElementById('result');r.style.display='block';r.innerHTML=html;}
+function saveResult(){
+ var lines=[];lines.push('Калькулятор: '+document.title);lines.push('Дата: '+new Date().toLocaleString('ru-RU'));lines.push('');
+ document.querySelectorAll('main label').forEach(function(l){
+  var id=l.getAttribute('for');if(!id)return;var el=document.getElementById(id);if(!el)return;
+  if(el.value===''||el.value===undefined)return;
+  var val=el.value;if(el.tagName==='SELECT'&&el.selectedIndex>=0)val=el.options[el.selectedIndex].text;
+  lines.push(l.textContent+': '+val);});
+ var r=document.getElementById('result');
+ if(r&&r.style.display!=='none'){lines.push('');lines.push('Результат:');lines.push(r.innerText);}
+ var blob=new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'});
+ var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+ a.download=new Date().toISOString().slice(0,10)+'-'+(document.querySelector('main').getAttribute('data-calc')||'result')+'.txt';
+ document.body.appendChild(a);a.click();a.remove();
+}
+function resetForm(){document.querySelectorAll('select, input[type=number]').forEach(function(e){e.value='';});var r=document.getElementById('result');r.style.display='none';r.innerHTML='';}
+
+function calc(){
+ var t=S('diag')+S('age')+S('weight')+S('arf')+S('crf')+S('liver')+S('cns')+S('hco3')+S('intub')+S('pip')+S('ca')+S('dbp')+S('pp')-6;
+ var cls,sv;
+ if(t>5){cls='I';sv='75%';}
+ else if(t>=1){cls='II';sv='58%';}
+ else if(t>=-4){cls='III';sv='42%';}
+ else if(t>=-9){cls='IV';sv='30%';}
+ else{cls='V';sv='18%';}
+ show('Сумма SAVE (с константой −6): <b>'+t+'</b><br>Класс <b>'+cls+'</b> — расчётная выживаемость: <b>'+sv+'</b>');
+}
+</script>
+<script>
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  navigator.serviceWorker.register('sw.js').catch(function(){});
+}
+</script>
+</body>
+</html>

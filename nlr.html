@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b62d6">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Нейтрофильно-лимфоцитарное соотношение (NLR)</title>
+<style>
+:root{--bg:#f4f6f9;--card:#ffffff;--text:#18202b;--muted:#5c6875;--accent:#0b62d6;--accent2:#084aa8;--border:#d8e0e8;--res:#eaf3ff;--bad:#c0392b;--warn:#b7791f;--ok:#1e7e34}
+[data-theme="dark"]{--bg:#12161d;--card:#1b222b;--text:#e7edf4;--muted:#9aa6b3;--accent:#5aa9ff;--accent2:#8cc2ff;--border:#2a3542;--res:#16283d;--bad:#ff8a80;--warn:#ffd54f;--ok:#7bd88f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;line-height:1.5}
+header{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;border-bottom:1px solid var(--border)}
+header a{color:var(--muted);text-decoration:none;font-size:14px}
+.theme-btn{background:none;border:1px solid var(--border);border-radius:8px;padding:6px 10px;cursor:pointer;font-size:16px}
+main{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:1.35rem;margin:12px 0}
+h2{font-size:1.05rem;margin:22px 0 10px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:16px}
+label{display:block;margin:12px 0 4px;font-weight:600;font-size:14px}
+select,input{width:100%;padding:9px 10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font-size:15px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+button{padding:10px 16px;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--text);cursor:pointer;font-size:14px}
+.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+[data-theme="dark"] .primary{color:#0b1220}
+.result{display:none;margin-top:14px;padding:12px;border-radius:10px;background:var(--res);border:1px solid var(--border)}
+.info{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 16px;font-size:14px;color:var(--muted)}
+.info b{color:var(--text)}
+.disclaimer{font-size:12px;color:var(--muted)}
+.sub{margin:16px 0 2px;font-weight:700;font-size:14px;color:var(--accent2)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+@media(max-width:560px){.grid2{grid-template-columns:1fr}}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header><a href="index.html">&#8592; Все калькуляторы</a><button class="theme-btn" onclick="toggleTheme()" aria-label="Сменить тему">&#127769;</button></header>
+<main data-calc="nlr">
+<h1>Нейтрофильно-лимфоцитарное соотношение (NLR)</h1>
+<div class="card">
+<label for="mode">Режим ввода</label>
+<select id="mode" onchange="switchMode()">
+<option value="abs">Абсолютные количества (АНН и АЛ)</option>
+<option value="pct">Лейкоциты и проценты формулы</option>
+</select>
+<div id="m-abs">
+<label for="anc">Абсолютное число нейтрофилов (×10⁹/л или клеток/мкл)</label><input type="number" id="anc" step="any" min="0">
+<label for="alc">Абсолютное число лимфоцитов (×10⁹/л или клеток/мкл)</label><input type="number" id="alc" step="any" min="0">
+</div>
+<div id="m-pct" class="hidden">
+<label for="wbc">Лейкоциты (×10⁹/л)</label><input type="number" id="wbc" step="any" min="0">
+<label for="pneu">Нейтрофилы (%)</label><input type="number" id="pneu" step="any" min="0" max="100">
+<label for="plym">Лимфоциты (%)</label><input type="number" id="plym" step="any" min="0" max="100">
+</div>
+<div class="btns">
+<button class="primary" onclick="calc()">Рассчитать</button>
+<button onclick="saveResult()">Сохранить результат</button>
+<button onclick="resetForm()">Сбросить</button>
+</div>
+<div id="result" class="result"></div>
+</div>
+<div class="info">
+<b>NLR</b> = абсолютное число нейтрофилов (АНН) / абсолютное число лимфоцитов (АЛ). Отношение не зависит от единиц измерения — главное, чтобы оба показателя были в одних единицах.<br><br>
+<b>Ориентиры интерпретации:</b> норма 0,78–3,53; значения выше 3,53 рассматривают как маркер системного воспаления и порог диагностики/прогноза сепсиса (JAPI, 2024); значения выше 10 — выраженное повышение, в ряде исследований именно этот порог использовали для прогноза летальности.<br><br>
+<b>Доказательная база.</b> Мета-анализ Frontiers in Immunology 2024 (12 исследований): NLR прогнозирует смерть при сепсисе с AUC 0,80 (0,76–0,83), чувствительность 0,64, специфичность 0,79. Обновлённый мета-анализ 2026 года (21 исследование, 23 621 пациент) — более высокий NLR ассоциирован с летальностью (ОШ 1,11 на единицу NLR). Отдельные пороги зависят от популяции: 3,48 у пожилых с тяжёлым сепсисом и диабетом, 3,94–5,13 в хирургии для инфекционных осложнений, ОНЛ &gt; 4 при декомпенсированном циррозе печени.
+</div>
+<p class="disclaimer">Результат предназначен для справки и не заменяет клиническую оценку. NLR — вспомогательный маркер: интерпретируйте вместе с СРБ, прокальцитонином и клиникой.</p>
+</main>
+<script>
+function toggleTheme(){var c=document.documentElement.getAttribute('data-theme');setTheme(c==='dark'?'light':'dark');}
+function setTheme(t){document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('theme',t)}catch(e){}var b=document.querySelector('.theme-btn');if(b)b.textContent=t==='dark'?String.fromCharCode(0x2600,0xFE0F):String.fromCharCode(0x1F319);}
+(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+if(!t)t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';
+document.documentElement.setAttribute('data-theme',t);})();
+window.addEventListener('DOMContentLoaded',function(){var b=document.querySelector('.theme-btn');if(b)b.textContent=document.documentElement.getAttribute('data-theme')==='dark'?String.fromCharCode(0x2600,0xFE0F):String.fromCharCode(0x1F319);});
+function S(id){var el=document.getElementById(id);var v=parseFloat(el.value);return isNaN(v)?0:v;}
+function show(html){var r=document.getElementById('result');r.style.display='block';r.innerHTML=html;}
+function switchMode(){var m=document.getElementById('mode').value;document.getElementById('m-abs').classList.toggle('hidden',m!=='abs');document.getElementById('m-pct').classList.toggle('hidden',m!=='pct');}
+function saveResult(){
+ var lines=[];lines.push('Калькулятор: '+document.title);lines.push('Дата: '+new Date().toLocaleString('ru-RU'));lines.push('');
+ document.querySelectorAll('main label').forEach(function(l){
+  var id=l.getAttribute('for');if(!id)return;var el=document.getElementById(id);if(!el)return;
+  if(el.value===''||el.value===undefined)return;
+  var val=el.value;if(el.tagName==='SELECT'&&el.selectedIndex>=0)val=el.options[el.selectedIndex].text;
+  lines.push(l.textContent+': '+val);});
+ var r=document.getElementById('result');
+ if(r&&r.style.display!=='none'){lines.push('');lines.push('Результат:');lines.push(r.innerText);}
+ var blob=new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'});
+ var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+ a.download=new Date().toISOString().slice(0,10)+'-nlr.txt';
+ document.body.appendChild(a);a.click();a.remove();
+}
+function resetForm(){document.querySelectorAll('select, input[type=number]').forEach(function(e){if(e.id==='mode')return;e.value='';});var r=document.getElementById('result');r.style.display='none';r.innerHTML='';}
+
+function calc(){
+ var mode=document.getElementById('mode').value,anc,alc,extra='';
+ if(mode==='abs'){
+  anc=S('anc');alc=S('alc');
+  if(!anc||!alc){show('Введите абсолютное число нейтрофилов и лимфоцитов');return;}
+ }else{
+  var wbc=S('wbc'),pn=S('pneu'),pl=S('plym');
+  if(!wbc){show('Введите количество лейкоцитов');return;}
+  if(!pn&&!pl){show('Введите хотя бы один процент формулы');return;}
+  if(pn&&!pl){show('Введите процент лимфоцитов');return;}
+  if(pl&&!pn){show('Введите процент нейтрофилов');return;}
+  anc=wbc*pn/100;alc=wbc*pl/100;
+  extra='<br>АНН: '+anc.toFixed(3)+'; АЛ: '+alc.toFixed(3)+' (×10⁹/л)';
+  if(pn+pl>100)extra+='<br><b style="color:var(--warn)">Внимание:</b> сумма процентов нейтрофилов и лимфоцитов больше 100% — проверьте данные.';
+  if(alc<=0){show(extra+'<br><b style="color:var(--bad)">Лимфоциты равны нулю</b> — соотношение не определено');return;}
+ }
+ var nlr=anc/alc,v;
+ if(nlr<0.78)v='<b style="color:var(--warn)">ниже нормального диапазона</b> — возможны лимфоцитоз или нейтропения: вирусные инфекции, лекарственные эффекты, гематологические и аутоиммунные состояния';
+ else if(nlr<=3.53)v='<b style="color:var(--ok)">в пределах нормального диапазона</b> (0,78–3,53)';
+ else if(nlr<=10)v='<b style="color:var(--warn)">повышено</b> — маркер системного воспаления; в исследованиях порог &gt; 3,5 использовали для диагностики и прогноза сепсиса';
+ else v='<b style="color:var(--bad)">выраженно повышено</b> (&gt; 10) — в исследованиях сепсиса у пациентов с таким NLR отмечали наибольшую летальность';
+ show('NLR: <b>'+nlr.toFixed(2)+'</b><br>'+v+extra);
+}
+</script>
+<script>
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  navigator.serviceWorker.register('sw.js').catch(function(){});
+}
+</script>
+</body>
+</html>

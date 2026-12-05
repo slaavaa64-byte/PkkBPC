@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b62d6">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Тромбоцитарно-лимфоцитарное соотношение (PLR)</title>
+<style>
+:root{--bg:#f4f6f9;--card:#ffffff;--text:#18202b;--muted:#5c6875;--accent:#0b62d6;--accent2:#084aa8;--border:#d8e0e8;--res:#eaf3ff;--bad:#c0392b;--warn:#b7791f;--ok:#1e7e34}
+[data-theme="dark"]{--bg:#12161d;--card:#1b222b;--text:#e7edf4;--muted:#9aa6b3;--accent:#5aa9ff;--accent2:#8cc2ff;--border:#2a3542;--res:#16283d;--bad:#ff8a80;--warn:#ffd54f;--ok:#7bd88f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;line-height:1.5}
+header{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;border-bottom:1px solid var(--border)}
+header a{color:var(--muted);text-decoration:none;font-size:14px}
+.theme-btn{background:none;border:1px solid var(--border);border-radius:8px;padding:6px 10px;cursor:pointer;font-size:16px}
+main{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:1.35rem;margin:12px 0}
+h2{font-size:1.05rem;margin:22px 0 10px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:16px}
+label{display:block;margin:12px 0 4px;font-weight:600;font-size:14px}
+select,input{width:100%;padding:9px 10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font-size:15px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+button{padding:10px 16px;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--text);cursor:pointer;font-size:14px}
+.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+[data-theme="dark"] .primary{color:#0b1220}
+.result{display:none;margin-top:14px;padding:12px;border-radius:10px;background:var(--res);border:1px solid var(--border)}
+.info{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 16px;font-size:14px;color:var(--muted)}
+.info b{color:var(--text)}
+.disclaimer{font-size:12px;color:var(--muted)}
+.sub{margin:16px 0 2px;font-weight:700;font-size:14px;color:var(--accent2)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+@media(max-width:560px){.grid2{grid-template-columns:1fr}}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header><a href="index.html">&#8592; Все калькуляторы</a><button class="theme-btn" onclick="toggleTheme()" aria-label="Сменить тему">&#127769;</button></header>
+<main data-calc="plr">
+<h1>Тромбоцитарно-лимфоцитарное соотношение (PLR)</h1>
+<div class="card">
+<label for="mode">Режим ввода</label>
+<select id="mode" onchange="switchMode()">
+<option value="abs">Абсолютные количества (АНН и АЛ)</option>
+<option value="pct">Лейкоциты и проценты формулы</option>
+</select>
+<div id="m-abs">
+<label for="plt">Тромбоциты (×10⁹/л)</label><input type="number" id="plt" step="any" min="0">
+<label for="lym">Лимфоциты (×10⁹/л)</label><input type="number" id="lym" step="any" min="0">
+</div>
+<div id="m-pct" class="hidden">
+<label for="plt2">Тромбоциты (×10⁹/л)</label><input type="number" id="plt2" step="any" min="0">
+<label for="wbc">Лейкоциты (×10⁹/л)</label><input type="number" id="wbc" step="any" min="0">
+<label for="plym">Лимфоциты (%)</label><input type="number" id="plym" step="any" min="0" max="100">
+</div>
+<div class="btns">
+<button class="primary" onclick="calc()">Рассчитать</button>
+<button onclick="saveResult()">Сохранить результат</button>
+<button onclick="resetForm()">Сбросить</button>
+</div>
+<div id="result" class="result"></div>
+</div>
+<div class="info">
+<b>PLR</b> = количество тромбоцитов / абсолютное число лимфоцитов. Отношение не зависит от единиц измерения — главное, чтобы оба показателя были в одних единицах (например, ×10⁹/л).<br><br>
+<b>Ориентиры интерпретации:</b> у здоровых медиана PLR около 161 (интерквартильный размах 109–238); в отечественных данных значения PLR &gt; 110,62 выделены как маркер риска послеоперационных инфекционных осложнений, порог 120,25 для послеоперационного сепсиса — чувствительность 87,5%, специфичность 53,2%, AUC 0,63.<br><br>
+<b>Доказательная база.</b> Мета-анализ 2022 года (16 исследований, 2403 пациента): PLR у умерших от сепсиса значимо выше, чем у выживших (SMD 0,72; 0,35–1,10). В когорте MIMIC из 5537 пациентов с сепсисом связь PLR с больничной летальностью оказалась U-образной, но после поправки на тяжесть состояния значимо повышенный риск сохранялся только при высоких значениях PLR (&gt; 250; группы: ≤ 150, 150–250, &gt; 250). Отдельные пороги зависят от популяции и момента забора крови — интерпретируйте PLR вместе с NLR, СРБ и прокальцитонином.
+</div>
+<p class="disclaimer">Результат предназначен для справки и не заменяет клиническую оценку. PLR — вспомогательный маркер: интерпретируйте вместе с NLR, СРБ, прокальцитонином и клиникой.</p>
+</main>
+<script>
+function toggleTheme(){var c=document.documentElement.getAttribute('data-theme');setTheme(c==='dark'?'light':'dark');}
+function setTheme(t){document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('theme',t)}catch(e){}var b=document.querySelector('.theme-btn');if(b)b.textContent=t==='dark'?String.fromCharCode(0x2600,0xFE0F):String.fromCharCode(0x1F319);}
+(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+if(!t)t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';
+document.documentElement.setAttribute('data-theme',t);})();
+window.addEventListener('DOMContentLoaded',function(){var b=document.querySelector('.theme-btn');if(b)b.textContent=document.documentElement.getAttribute('data-theme')==='dark'?String.fromCharCode(0x2600,0xFE0F):String.fromCharCode(0x1F319);});
+function S(id){var el=document.getElementById(id);var v=parseFloat(el.value);return isNaN(v)?0:v;}
+function show(html){var r=document.getElementById('result');r.style.display='block';r.innerHTML=html;}
+function switchMode(){var m=document.getElementById('mode').value;document.getElementById('m-abs').classList.toggle('hidden',m!=='abs');document.getElementById('m-pct').classList.toggle('hidden',m!=='pct');}
+function saveResult(){
+ var lines=[];lines.push('Калькулятор: '+document.title);lines.push('Дата: '+new Date().toLocaleString('ru-RU'));lines.push('');
+ document.querySelectorAll('main label').forEach(function(l){
+  var id=l.getAttribute('for');if(!id)return;var el=document.getElementById(id);if(!el)return;
+  if(el.value===''||el.value===undefined)return;
+  var val=el.value;if(el.tagName==='SELECT'&&el.selectedIndex>=0)val=el.options[el.selectedIndex].text;
+  lines.push(l.textContent+': '+val);});
+ var r=document.getElementById('result');
+ if(r&&r.style.display!=='none'){lines.push('');lines.push('Результат:');lines.push(r.innerText);}
+ var blob=new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'});
+ var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+ a.download=new Date().toISOString().slice(0,10)+'-plr.txt';
+ document.body.appendChild(a);a.click();a.remove();
+}
+function resetForm(){document.querySelectorAll('select, input[type=number]').forEach(function(e){if(e.id==='mode')return;e.value='';});var r=document.getElementById('result');r.style.display='none';r.innerHTML='';}
+
+function calc(){
+ var mode=document.getElementById('mode').value,plt,lym,extra='';
+ if(mode==='abs'){
+  plt=S('plt');lym=S('lym');
+  if(!plt||!lym){show('Введите количество тромбоцитов и абсолютное число лимфоцитов');return;}
+ }else{
+  var pl2=S('plt2'),wbc=S('wbc'),pl=S('plym');
+  if(!pl2){show('Введите количество тромбоцитов');return;}
+  if(!wbc){show('Введите количество лейкоцитов');return;}
+  if(!pl){show('Введите процент лимфоцитов');return;}
+  lym=wbc*pl/100;plt=pl2;
+  extra='<br>АЛ: '+lym.toFixed(3)+' (×10⁹/л)';
+  if(lym<=0){show(extra+'<br><b style="color:var(--bad)">Лимфоциты равны нулю</b> — соотношение не определено');return;}
+ }
+ var plr=plt/lym,v;
+ if(plr<110)v='<b style="color:var(--warn)">ниже 110</b> — возможна тромбоцитопения или лимфоцитоз; низкие значения PLR тоже встречались у умерших от сепсиса (U-образная связь)';
+ else if(plr<=150)v='<b style="color:var(--ok)">в пределах нижней границы референсного диапазона</b> (медиана у здоровых — 161, интерквартильный размах 109–238)';
+ else if(plr<=250)v='<b style="color:var(--warn)">повышено</b> — значения выше ~110 рассматривают как маркер риска инфекционных осложнений, выше 120 — порог послеоперационного сепсиса в отечественных данных';
+ else v='<b style="color:var(--bad)">выраженно повышено</b> (&gt; 250) — в когорте MIMIC из 5537 пациентов с сепсисом именно такие значения ассоциированы с повышенной больничной летальностью';
+ show('PLR: <b>'+plr.toFixed(1)+'</b><br>'+v+extra);
+}
+</script>
+<script>
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  navigator.serviceWorker.register('sw.js').catch(function(){});
+}
+</script>
+</body>
+</html>

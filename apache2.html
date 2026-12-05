@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b62d6">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>APACHE II — тяжесть и летальность</title>
+<style>
+:root{--bg:#f4f6f9;--card:#ffffff;--text:#18202b;--muted:#5c6875;--accent:#0b62d6;--accent2:#084aa8;--border:#d8e0e8;--res:#eaf3ff}
+[data-theme="dark"]{--bg:#12161d;--card:#1b222b;--text:#e7edf4;--muted:#9aa6b3;--accent:#5aa9ff;--accent2:#8cc2ff;--border:#2a3542;--res:#16283d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;line-height:1.5}
+header{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;border-bottom:1px solid var(--border)}
+header a{color:var(--muted);text-decoration:none;font-size:14px}
+.theme-btn{background:none;border:1px solid var(--border);border-radius:8px;padding:6px 10px;cursor:pointer;font-size:16px}
+main{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:1.35rem;margin:12px 0}
+h2{font-size:1.05rem;margin:22px 0 10px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:16px}
+label{display:block;margin:12px 0 4px;font-weight:600;font-size:14px}
+select,input{width:100%;padding:9px 10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font-size:15px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+button{padding:10px 16px;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--text);cursor:pointer;font-size:14px}
+.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+[data-theme="dark"] .primary{color:#0b1220}
+.result{display:none;margin-top:14px;padding:12px;border-radius:10px;background:var(--res);border:1px solid var(--border)}
+.info{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 16px;font-size:14px;color:var(--muted)}
+.info b{color:var(--text)}
+.disclaimer{font-size:12px;color:var(--muted)}
+.sub{margin:16px 0 2px;font-weight:700;font-size:14px;color:var(--accent2)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+@media(max-width:560px){.grid2{grid-template-columns:1fr}}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:12px}
+.tile{display:block;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px;text-decoration:none;color:var(--text)}
+.tile small{color:var(--muted);display:block;margin-top:4px}
+.foot{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+</style>
+</head>
+<body>
+<header><a href="index.html">&#8592; Все калькуляторы</a><button class="theme-btn" onclick="toggleTheme()" aria-label="Сменить тему">&#127769;</button></header>
+<main data-calc="apache2">
+<h1>APACHE II — тяжесть и летальность</h1>
+<div class="card">
+<div class="sub">Острые физиологические показатели (худшие за первые 24 ч)</div><label for="temp">Температура (°C)</label><select id="temp"><option value="">&#8212; выбрать &#8212;</option><option value="4">≥ 41</option><option value="3">39–40.9</option><option value="1">38.5–38.9</option><option value="0">36–37.4</option><option value="1">34–35.9</option><option value="2">32–33.9</option><option value="3">30–31.9</option><option value="4">≤ 29.9</option></select><label for="map">Среднее АД (мм рт. ст.)</label><select id="map"><option value="">&#8212; выбрать &#8212;</option><option value="4">≥ 160</option><option value="3">130–159</option><option value="2">110–129</option><option value="0">70–109</option><option value="2">50–69</option><option value="4">≤ 49</option></select><label for="hr">ЧСС (в мин)</label><select id="hr"><option value="">&#8212; выбрать &#8212;</option><option value="4">≥ 180</option><option value="3">140–179</option><option value="2">110–139</option><option value="0">55–109</option><option value="2">40–54</option><option value="4">≤ 39</option></select><label for="rr">Частота дыхания (в мин)</label><select id="rr"><option value="">&#8212; выбрать &#8212;</option><option value="4">≥ 50</option><option value="3">35–49</option><option value="2">25–34</option><option value="0">12–24</option><option value="1">10–11</option><option value="2">6–9</option><option value="4">≤ 5</option></select><label for="fio2">FiO2</label><select id="fio2"><option value="">&#8212; выбрать &#8212;</option><option value="0">< 0.5</option><option value="1">≥ 0.5</option></select><label for="pao2">PaO2 (мм рт. ст.) — при FiO2 < 0.5</label><select id="pao2"><option value="">&#8212; выбрать &#8212;</option><option value="0">> 70</option><option value="1">61–70</option><option value="3">55–60</option><option value="4">< 55</option></select><label for="aado2">A-aDO2 (мм рт. ст.) — при FiO2 ≥ 0.5</label><select id="aado2"><option value="">&#8212; выбрать &#8212;</option><option value="0">< 200</option><option value="1">200–349</option><option value="2">350–499</option><option value="4">≥ 500</option></select><label for="ph">Артериальный pH</label><select id="ph"><option value="">&#8212; выбрать &#8212;</option><option value="4">≥ 7.7</option><option value="3">7.6–7.69</option><option value="1">7.5–7.59</option><option value="0">7.33–7.49</option><option value="2">7.25–7.32</option><option value="3">7.15–7.24</option><option value="4">< 7.15</option></select><label for="na">Натрий (ммоль/л)</label><select id="na"><option value="">&#8212; выбрать &#8212;</option><option value="4">≥ 180</option><option value="3">160–179</option><option value="2">155–159</option><option value="1">150–154</option><option value="0">130–149</option><option value="2">120–129</option><option value="3">111–119</option><option value="4">≤ 110</option></select><label for="k">Калий (ммоль/л)</label><select id="k"><option value="">&#8212; выбрать &#8212;</option><option value="4">≥ 7</option><option value="3">6–6.9</option><option value="1">5.5–5.9</option><option value="0">3.5–5.4</option><option value="1">3–3.4</option><option value="2">2.5–2.9</option><option value="4">< 2.5</option></select><label for="crea">Креатинин (мг/дл)</label><select id="crea"><option value="">&#8212; выбрать &#8212;</option><option value="4">≥ 3.5</option><option value="3">2–3.4</option><option value="2">1.5–1.9</option><option value="0">0.6–1.4</option><option value="2">< 0.6</option></select><label for="arf">Острая почечная недостаточность (удвоение креатинина)</label><select id="arf"><option value="">&#8212; выбрать &#8212;</option><option value="0">Нет</option><option value="1">Да</option></select><label for="hct">Гематокрит (%)</label><select id="hct"><option value="">&#8212; выбрать &#8212;</option><option value="4">≥ 60</option><option value="2">50–59.9</option><option value="1">46–49.9</option><option value="0">30–45.9</option><option value="2">20–29.9</option><option value="4">< 20</option></select><label for="wbc">Лейкоциты (×10³/мкл)</label><select id="wbc"><option value="">&#8212; выбрать &#8212;</option><option value="4">≥ 40</option><option value="2">20–39.9</option><option value="1">15–19.9</option><option value="0">3–14.9</option><option value="5">1–2.9</option><option value="5">< 1</option></select><div class="sub">Глазная шкала Глазго</div><label for="gcs">ШКГ (3–15) (баллов)</label><input type="number" id="gcs" step="any"><div class="sub">Возраст и хронический фон</div><label for="age">Возраст</label><select id="age"><option value="">&#8212; выбрать &#8212;</option><option value="0">≤ 44</option><option value="2">45–54</option><option value="3">55–64</option><option value="5">65–74</option><option value="6">≥ 75</option></select><label for="chronic">Хроническая органная недостаточность / иммунодефицит</label><select id="chronic"><option value="">&#8212; выбрать &#8212;</option><option value="0">Нет</option><option value="2">Да, плановая операция</option><option value="5">Да, экстренная операция или без операции</option></select><label for="oper">Операция за текущую госпитализацию</label><select id="oper"><option value="">&#8212; выбрать &#8212;</option><option value="0">Нет</option><option value="1">Плановая</option><option value="2">Экстренная</option></select>
+<div class="btns">
+<button class="primary" onclick="calc()">Рассчитать</button>
+<button onclick="saveResult()">Сохранить результат</button>
+<button onclick="resetForm()">Сбросить</button>
+</div>
+<div id="result" class="result"></div>
+</div>
+<div class="info">Knaus WA et al., Crit Care Med 1985. Оценка по худшим значениям за первые 24 ч в ОРИТ. Неврология: 15 − ШКГ. Летальность по формуле: −3.517 + 0.146 × сумма (+ 0.603 при экстренной операции).</div>
+<p class="disclaimer">Результат предназначен для справки и не заменяет клиническую оценку.</p>
+</main>
+<script>
+function toggleTheme(){var c=document.documentElement.getAttribute('data-theme');setTheme(c==='dark'?'light':'dark');}
+function setTheme(t){document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('theme',t)}catch(e){}var b=document.querySelector('.theme-btn');if(b)b.textContent=t==='dark'?String.fromCharCode(0x2600,0xFE0F):String.fromCharCode(0x1F319);}
+(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+if(!t)t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';
+document.documentElement.setAttribute('data-theme',t);})();
+window.addEventListener('DOMContentLoaded',function(){var b=document.querySelector('.theme-btn');if(b)b.textContent=document.documentElement.getAttribute('data-theme')==='dark'?String.fromCharCode(0x2600,0xFE0F):String.fromCharCode(0x1F319);});
+function S(id){var el=document.getElementById(id);var v=parseFloat(el.value);return isNaN(v)?0:v;}
+function show(html){var r=document.getElementById('result');r.style.display='block';r.innerHTML=html;}
+function saveResult(){
+ var lines=[];lines.push('Калькулятор: '+document.title);lines.push('Дата: '+new Date().toLocaleString('ru-RU'));lines.push('');
+ document.querySelectorAll('main label').forEach(function(l){
+  var id=l.getAttribute('for');if(!id)return;var el=document.getElementById(id);if(!el)return;
+  if(el.value===''||el.value===undefined)return;
+  var val=el.value;if(el.tagName==='SELECT'&&el.selectedIndex>=0)val=el.options[el.selectedIndex].text;
+  lines.push(l.textContent+': '+val);});
+ var r=document.getElementById('result');
+ if(r&&r.style.display!=='none'){lines.push('');lines.push('Результат:');lines.push(r.innerText);}
+ var blob=new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'});
+ var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+ a.download=new Date().toISOString().slice(0,10)+'-'+(document.querySelector('main').getAttribute('data-calc')||'result')+'.txt';
+ document.body.appendChild(a);a.click();a.remove();
+}
+function resetForm(){document.querySelectorAll('select, input[type=number]').forEach(function(e){e.value='';});var r=document.getElementById('result');r.style.display='none';r.innerHTML='';}
+
+function calc(){
+ var t=['temp','map','hr','rr','ph','na','k','hct','wbc','age','chronic'].reduce(function(a,i){return a+S(i);},0);
+ t+=S('fio2')===1?S('aado2'):S('pao2');
+ var cr=S('crea');if(cr>0&&S('arf')===1)cr*=2;t+=cr;
+ var gcs=document.getElementById('gcs').value;
+ t+=gcs===''?0:(15-parseFloat(gcs));
+ var b=-3.517+0.146*t;if(S('oper')===2)b+=0.603;
+ var p=Math.exp(b)/(1+Math.exp(b))*100;
+ show('Сумма APACHE II: <b>'+t+'</b><br>Расчётная госпитальная летальность: <b>'+p.toFixed(1)+'%</b>'+(S('oper')===2?'<br><i>с поправкой на экстренную операцию (+0.603)</i>':''));
+}
+</script>
+<script>
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  navigator.serviceWorker.register('sw.js').catch(function(){});
+}
+</script>
+</body>
+</html>

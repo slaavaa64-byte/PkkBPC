@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru" data-theme="light">
+<html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,45 +7,113 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>SepsisCalc — медицинские калькуляторы</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Медицинские калькуляторы — 27 калькуляторов</title>
 <style>
-:root{--bg:#f4f6f9;--card:#ffffff;--text:#18202b;--muted:#5c6875;--accent:#0b62d6;--accent2:#084aa8;--border:#d8e0e8;--res:#eaf3ff;--bad:#c0392b;--warn:#b7791f;--ok:#1e7e34}
-[data-theme="dark"]{--bg:#12161d;--card:#1b222b;--text:#e7edf4;--muted:#9aa6b3;--accent:#5aa9ff;--accent2:#8cc2ff;--border:#2a3542;--res:#16283d;--bad:#ff8a80;--warn:#ffd54f;--ok:#7bd88f}
+:root{--bg:#f4f6f9;--card:#ffffff;--text:#18202b;--muted:#5c6875;--accent:#0b62d6;--accent2:#084aa8;--border:#d8e0e8;--res:#eaf3ff}
+[data-theme="dark"]{--bg:#12161d;--card:#1b222b;--text:#e7edf4;--muted:#9aa6b3;--accent:#5aa9ff;--accent2:#8cc2ff;--border:#2a3542;--res:#16283d}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;padding:16px;max-width:720px;margin-inline:auto}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0 20px}
-h1{font-size:1.35rem;margin:0}
-h1 small{display:block;font-weight:400;color:var(--muted);font-size:.85rem;margin-top:4px}
-.theme-btn{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:10px;padding:8px 12px;cursor:pointer;font-size:1.05rem}
-.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px 20px;margin-bottom:16px;text-decoration:none;color:inherit;display:block;transition:border-color .15s, box-shadow .15s}
-.card:hover{border-color:var(--accent);box-shadow:0 2px 10px rgba(11,98,214,.12)}
-.card h2{margin:0 0 6px;font-size:1.1rem;color:var(--accent)}
-.card p{margin:0;color:var(--muted);font-size:.92rem}
-.tag{display:inline-block;font-size:.75rem;font-weight:600;color:var(--ok);background:transparent;border:1px solid var(--ok);border-radius:20px;padding:2px 10px;margin-top:10px}
-footer{color:var(--muted);font-size:.8rem;margin:24px 0 8px;text-align:center}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;line-height:1.5}
+header{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;border-bottom:1px solid var(--border)}
+header a{color:var(--muted);text-decoration:none;font-size:14px}
+.theme-btn{background:none;border:1px solid var(--border);border-radius:8px;padding:6px 10px;cursor:pointer;font-size:16px}
+main{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:1.35rem;margin:12px 0}
+h2{font-size:1.05rem;margin:22px 0 10px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:16px}
+label{display:block;margin:12px 0 4px;font-weight:600;font-size:14px}
+select,input{width:100%;padding:9px 10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font-size:15px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+button{padding:10px 16px;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--text);cursor:pointer;font-size:14px}
+.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+[data-theme="dark"] .primary{color:#0b1220}
+.result{display:none;margin-top:14px;padding:12px;border-radius:10px;background:var(--res);border:1px solid var(--border)}
+.info{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 16px;font-size:14px;color:var(--muted)}
+.info b{color:var(--text)}
+.disclaimer{font-size:12px;color:var(--muted)}
+.sub{margin:16px 0 2px;font-weight:700;font-size:14px;color:var(--accent2)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+@media(max-width:560px){.grid2{grid-template-columns:1fr}}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:12px}
+.tile{display:block;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px;text-decoration:none;color:var(--text)}
+.tile small{color:var(--muted);display:block;margin-top:4px}
+.foot{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 </style>
 </head>
 <body>
-<header>
-  <h1>SepsisCalc<small>офлайн-калькуляторы для клинических решений</small></h1>
-  <button class="theme-btn" onclick="toggleTheme()" title="Сменить тему">&#9728;&#65039;</button>
-</header>
-
-<a class="card" href="tma.html">
-  <h2>ТМА при беременности — диагностический алгоритм</h2>
-  <p>Пошаговый алгоритм тромботической микроангиопатии (вер. 16): 10 шагов, исключения, лабораторный объём исследования из 32 пунктов с автосинхронизацией шагов и лабораторных контуров. Экспорт результата в текстовый файл, работа офлайн.</p>
-  <span class="tag">v16 &middot; обновлено</span>
-</a>
-
-<footer>Инструмент не заменяет клинические рекомендации и решение врача.</footer>
-
+<header><a href="index.html">&#9902; Медицинские калькуляторы</a><button class="theme-btn" onclick="toggleTheme()">&#127769;</button></header>
+<main>
+<h1>Медицинские калькуляторы</h1>
+<p style="color:var(--muted)">Сепсис, шок, ЭКМО, гемодинамика, антропометрия и акушерство. Все расчёты выполняются локально в браузере.</p>
+<h2>Сепсис и общая оценка тяжести</h2><div class="tiles">
+<a class="tile" href="qsofa.html"><b>qSOFA</b><small>ЧД ≥ 22, ШКГ < 15, САД ≤ 100</small></a>
+<a class="tile" href="news2.html"><b>NEWS2</b><small>7 параметров, правило 3 баллов</small></a>
+<a class="tile" href="sirs.html"><b>SIRS</b><small>4 критерия воспалительной реакции</small></a>
+<a class="tile" href="sofa.html"><b>SOFA</b><small>6 систем, 0–24 балла</small></a>
+<a class="tile" href="sofa2.html"><b>SOFA-2</b><small>Обновление JAMA 2025, дельта 24–48 ч</small></a>
+<a class="tile" href="apache2.html"><b>APACHE II</b><small>12 переменных + прогноз летальности</small></a>
+</div>
+<h2>Шок и гемодинамика</h2><div class="tiles">
+<a class="tile" href="dsi.html"><b>DSI</b><small>ЧСС / диастолическое АД</small></a>
+<a class="tile" href="vis.html"><b>VIS</b><small>Вазопрессорно-инотропный индекс</small></a>
+<a class="tile" href="vdi.html"><b>VDI</b><small>Индекс зависимости от вазопрессоров</small></a>
+<a class="tile" href="nee.html"><b>NEE</b><small>Эквивалент норадреналина</small></a>
+<a class="tile" href="map.html"><b>MAP</b><small>Среднее артериальное давление</small></a>
+<a class="tile" href="ci.html"><b>Сердечный индекс</b><small>СВ / ППТ</small></a>
+<a class="tile" href="svr.html"><b>ОПСС / SVRI</b><small>79.9 × (MAP − ЦВД) / СВ</small></a>
+</div>
+<h2>Респираторная поддержка и ЭКМО</h2><div class="tiles">
+<a class="tile" href="resp.html"><b>RESP</b><small>Прогноз на ВВ-ЭКМО</small></a>
+<a class="tile" href="save.html"><b>SAVE</b><small>Прогноз на ВА-ЭКМО</small></a>
+<a class="tile" href="preserve.html"><b>PRESERVE</b><small>Прогноз на ВВ-ЭКМО при ARDS</small></a>
+<a class="tile" href="murray.html"><b>Шкала Мюррея</b><small>Lung Injury Score, критерии ЭКМО</small></a>
+</div>
+<h2>Гематология</h2><div class="tiles">
+<a class="tile" href="nlr.html"><b>NLR</b><small>Нейтрофилы / лимфоциты, маркер воспаления</small></a>
+<a class="tile" href="plr.html"><b>PLR</b><small>Тромбоциты / лимфоциты, маркер воспаления</small></a>
+<a class="tile" href="lmr.html"><b>LMR</b><small>Лимфоциты / моноциты, маркер воспаления</small></a>
+<a class="tile" href="plasmic.html"><b>PLASMIC</b><small>Риск дефицита ADAMTS13</small></a>
+</div>
+<h2>Акушерство и трансфузиология (КР 2025)</h2><div class="tiles">
+<a class="tile" href="ob-bleed.html"><b>Акушерское кровотечение</b><small>Стратификация риска, ОЦК, шоковый индекс</small></a>
+<a class="tile" href="mtp.html"><b>Протокол массивной трансфузии</b><small>Показания, дозы 1:1:1:1, цели гемостаза</small></a>
+<a class="tile" href="abc.html"><b>ABC</b><small>Протокол массивной трансфузии при травме</small></a>
+</div>
+<h2>Антропометрия и физиология</h2><div class="tiles">
+<a class="tile" href="bmi.html"><b>ИМТ</b><small>Индекс массы тела</small></a>
+<a class="tile" href="bsa.html"><b>ППТ</b><small>Площадь поверхности тела</small></a>
+</div>
+<p class="foot">Все расчёты выполняются локально в браузере. Результаты не заменяют клиническую оценку.</p>
+</main>
 <script>
 function toggleTheme(){var c=document.documentElement.getAttribute('data-theme');setTheme(c==='dark'?'light':'dark');}
-function setTheme(t){document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('theme',t)}catch(e){}var b=document.querySelector('.theme-btn');if(b)b.textContent=t==='dark'?String.fromCharCode(0x1F319):String.fromCharCode(0x2600,0xFE0F);}
+function setTheme(t){document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('theme',t)}catch(e){}var b=document.querySelector('.theme-btn');if(b)b.textContent=t==='dark'?String.fromCharCode(0x2600,0xFE0F):String.fromCharCode(0x1F319);}
 (function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
 if(!t)t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';
-setTheme(t);})();
-if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}
+document.documentElement.setAttribute('data-theme',t);})();
+window.addEventListener('DOMContentLoaded',function(){var b=document.querySelector('.theme-btn');if(b)b.textContent=document.documentElement.getAttribute('data-theme')==='dark'?String.fromCharCode(0x2600,0xFE0F):String.fromCharCode(0x1F319);});
+function S(id){var el=document.getElementById(id);var v=parseFloat(el.value);return isNaN(v)?0:v;}
+function show(html){var r=document.getElementById('result');r.style.display='block';r.innerHTML=html;}
+function saveResult(){
+ var lines=[];lines.push('Калькулятор: '+document.title);lines.push('Дата: '+new Date().toLocaleString('ru-RU'));lines.push('');
+ document.querySelectorAll('main label').forEach(function(l){
+  var id=l.getAttribute('for');if(!id)return;var el=document.getElementById(id);if(!el)return;
+  if(el.value===''||el.value===undefined)return;
+  var val=el.value;if(el.tagName==='SELECT'&&el.selectedIndex>=0)val=el.options[el.selectedIndex].text;
+  lines.push(l.textContent+': '+val);});
+ var r=document.getElementById('result');
+ if(r&&r.style.display!=='none'){lines.push('');lines.push('Результат:');lines.push(r.innerText);}
+ var blob=new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'});
+ var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+ a.download=new Date().toISOString().slice(0,10)+'-'+(document.querySelector('main').getAttribute('data-calc')||'result')+'.txt';
+ document.body.appendChild(a);a.click();a.remove();
+}
+function resetForm(){document.querySelectorAll('select, input[type=number]').forEach(function(e){e.value='';});var r=document.getElementById('result');r.style.display='none';r.innerHTML='';}
+</script>
+<script>
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  navigator.serviceWorker.register('sw.js').catch(function(){});
+}
 </script>
 </body>
 </html>

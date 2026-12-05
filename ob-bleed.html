@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b62d6">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Акушерское кровотечение — КР 2025</title>
+<style>
+:root{--bg:#f4f6f9;--card:#ffffff;--text:#18202b;--muted:#5c6875;--accent:#0b62d6;--accent2:#084aa8;--border:#d8e0e8;--res:#eaf3ff}
+[data-theme="dark"]{--bg:#12161d;--card:#1b222b;--text:#e7edf4;--muted:#9aa6b3;--accent:#5aa9ff;--accent2:#8cc2ff;--border:#2a3542;--res:#16283d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;line-height:1.5}
+header{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;border-bottom:1px solid var(--border)}
+header a{color:var(--muted);text-decoration:none;font-size:14px}
+.theme-btn{background:none;border:1px solid var(--border);border-radius:8px;padding:6px 10px;cursor:pointer;font-size:16px}
+main{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:1.35rem;margin:12px 0}
+h2{font-size:1.05rem;margin:22px 0 10px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:16px}
+label{display:block;margin:12px 0 4px;font-weight:600;font-size:14px}
+select,input{width:100%;padding:9px 10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font-size:15px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+button{padding:10px 16px;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--text);cursor:pointer;font-size:14px}
+.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+[data-theme="dark"] .primary{color:#0b1220}
+.result{display:none;margin-top:14px;padding:12px;border-radius:10px;background:var(--res);border:1px solid var(--border)}
+.info{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 16px;font-size:14px;color:var(--muted)}
+.info b{color:var(--text)}
+.disclaimer{font-size:12px;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+@media(max-width:560px){.grid2{grid-template-columns:1fr}}
+.foot{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+</style>
+</head>
+<body>
+<header><a href="index.html">&#8592; Все калькуляторы</a><button class="theme-btn" onclick="toggleTheme()" aria-label="Сменить тему">&#127769;</button></header>
+<main data-calc="ob-bleed">
+<h1>Калькулятор акушерского кровотечения</h1>
+<div class="card">
+<p style="margin:4px 0 8px;color:var(--muted);font-size:14px">Стратификация риска, оценка дефицита ОЦК и шоковый индекс по клиническим рекомендациям «Послеродовое кровотечение» (Минздрав РФ, 2025, ID 119_3).</p>
+
+<div class="sub">Факторы риска (стратификация по КР)</div>
+<label for="r1">Многоплодная беременность</label><select id="r1"><option value="0">Нет</option><option value="1">Да</option></select>
+<label for="r2">4 и более родов в анамнезе</label><select id="r2"><option value="0">Нет</option><option value="1">Да</option></select>
+<label for="r3">Кесарево сечение или операция на матке в анамнезе</label><select id="r3"><option value="0">Нет</option><option value="1">Да</option></select>
+<label for="r4">Миома матки больших размеров</label><select id="r4"><option value="0">Нет</option><option value="1">Да</option></select>
+<label for="r5">Хорионамнионит</label><select id="r5"><option value="0">Нет</option><option value="1">Да</option></select>
+<label for="r6">Родовозбуждение или родостимуляция окситоцином</label><select id="r6"><option value="0">Нет</option><option value="1">Да</option></select>
+<label for="r7">Предлежание, плотное прикрепление или врастание плаценты</label><select id="r7"><option value="0">Нет</option><option value="1">Да</option></select>
+<label for="r8">Гематокрит &lt; 30%</label><select id="r8"><option value="0">Нет</option><option value="1">Да</option></select>
+<label for="r9">Кровопотеря при госпитализации</label><select id="r9"><option value="0">Нет</option><option value="1">Да</option></select>
+<label for="r10">Установленный дефект системы свертывания крови</label><select id="r10"><option value="0">Нет</option><option value="1">Да</option></select>
+<label for="r11">Послеродовое кровотечение в анамнезе</label><select id="r11"><option value="0">Нет</option><option value="1">Да</option></select>
+
+<div class="sub">Объем кровопотери</div>
+<div class="grid2">
+<div><label for="wt">Масса тела, кг</label><input type="number" id="wt" min="35" step="0.5"></div>
+<div><label for="ob">Ожирение (ОЦК ≈ 73 мл/кг вместо 95)</label><select id="ob"><option value="0">Нет</option><option value="1">Да</option></select></div>
+</div>
+<label for="loss">Кровопотеря, мл (суммарно)</label><input type="number" id="loss" min="0" step="10">
+
+<div class="sub">Шоковый индекс</div>
+<div class="grid2">
+<div><label for="hr">ЧСС, в мин</label><input type="number" id="hr" min="30" step="1"></div>
+<div><label for="sbp">Систолическое АД, мм рт. ст.</label><input type="number" id="sbp" min="40" step="1"></div>
+</div>
+
+<div class="btns">
+<button class="primary" onclick="calc()">Рассчитать</button>
+<button onclick="saveResult()">Сохранить результат</button>
+<button onclick="resetForm()">Сбросить</button>
+</div>
+<div id="result" class="result"></div>
+</div>
+<div class="info">
+<b>Пороги КР 2025:</b> физиологическая кровопотеря — &lt; 10% ОЦК, &lt; 0,5–0,7% массы тела или &lt; 5 мл/кг (&lt; 500 мл). Массивная кровопотеря — одномоментно ≥ 1500 мл (25–30% ОЦК) или ≥ 2500 мл (50% ОЦК) за 3 часа.<br>
+<b>Шоковый индекс</b> = ЧСС / САД. Норма после родов 0,7–0,9; при массивном акушерском кровотечении &gt; 1,0 — оценка кровопотери и прогноз потребности в трансфузии препаратов крови.<br>
+<b>Стратификация риска:</b> низкий — одноплодная беременность, &lt; 4 родов, без операций на матке, без ПК в анамнезе; средний — многоплодная беременность, ≥ 4 родов, операции на матке, миома больших размеров, хорионамнионит, окситоцин; высокий — врастание/предлежание плаценты, гематокрит &lt; 30, кровопотеря при госпитализации, дефект гемостаза, ПК в анамнезе.
+</div>
+<p class="disclaimer">Результат предназначен для справки и не заменяет клиническую оценку.</p>
+</main>
+<script>
+function toggleTheme(){var c=document.documentElement.getAttribute('data-theme');setTheme(c==='dark'?'light':'dark');}
+function setTheme(t){document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('theme',t)}catch(e){}var b=document.querySelector('.theme-btn');if(b)b.textContent=t==='dark'?String.fromCharCode(0x2600,0xFE0F):String.fromCharCode(0x1F319);}
+(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+if(!t)t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';
+document.documentElement.setAttribute('data-theme',t);})();
+window.addEventListener('DOMContentLoaded',function(){var b=document.querySelector('.theme-btn');if(b)b.textContent=document.documentElement.getAttribute('data-theme')==='dark'?String.fromCharCode(0x2600,0xFE0F):String.fromCharCode(0x1F319);});
+function S(id){var el=document.getElementById(id);var v=parseFloat(el.value);return isNaN(v)?0:v;}
+function show(html){var r=document.getElementById('result');r.style.display='block';r.innerHTML=html;}
+function saveResult(){
+ var lines=[];lines.push('Калькулятор: '+document.title);lines.push('Дата: '+new Date().toLocaleString('ru-RU'));lines.push('');
+ document.querySelectorAll('main label').forEach(function(l){
+  var id=l.getAttribute('for');if(!id)return;var el=document.getElementById(id);if(!el)return;
+  if(el.value===''||el.value===undefined)return;
+  var val=el.value;if(el.tagName==='SELECT'&&el.selectedIndex>=0)val=el.options[el.selectedIndex].text;
+  lines.push(l.textContent+': '+val);});
+ var r=document.getElementById('result');
+ if(r&&r.style.display!=='none'){lines.push('');lines.push('Результат:');lines.push(r.innerText);}
+ var blob=new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'});
+ var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+ a.download=new Date().toISOString().slice(0,10)+'-'+(document.querySelector('main').getAttribute('data-calc')||'result')+'.txt';
+ document.body.appendChild(a);a.click();a.remove();
+}
+function resetForm(){document.querySelectorAll('select, input[type=number]').forEach(function(e){e.value='';});var r=document.getElementById('result');r.style.display='none';r.innerHTML='';}
+
+function calc(){
+ var high=['r7','r8','r9','r10','r11'].some(function(id){return S(id)===1;});
+ var mid=['r1','r2','r3','r4','r5','r6'].some(function(id){return S(id)===1;});
+ var risk = high ? 'ВЫСОКИЙ' : (mid ? 'СРЕДНИЙ' : 'НИЗКИЙ');
+ var riskCls = high ? '<b style="color:var(--bad)">ВЫСОКИЙ риск</b>' : (mid ? '<b>СРЕДНИЙ риск</b>' : 'низкий риск');
+
+ var w=S('wt'), l=S('loss'), hr=S('hr'), sbp=S('sbp');
+ var parts='<b>Категория риска: '+riskCls+'</b>';
+ if(high) parts+='<br>Показана подготовка к протоколу массивной трансфузии: пробы крови, доступ, вызов бригады.';
+ if(mid) parts+='<br>Утеротоники после рождения плода, готовность к эскалации.';
+
+ if(w>0){
+  var mlkg=S('ob')===1?73:95;
+  var bcc=w*mlkg;
+  parts+='<br>ОЦК ≈ <b>'+Math.round(bcc)+' мл</b> ('+mlkg+' мл/кг)';
+  if(l>0){
+   var pct=l/bcc*100, mpk=l/w;
+   parts+='<br>Кровопотеря: <b>'+Math.round(l)+' мл = '+pct.toFixed(0)+'% ОЦК ('+mpk.toFixed(1)+' мл/кг)</b>';
+   if(mpk<5||pct<10) parts+='<br>Физиологическая кровопотеря (&lt; 5 мл/кг или &lt; 10% ОЦК)';
+   else if(l>=2500||pct>=50) parts+='<br><b style="color:var(--bad)">Экстремальная кровопотеря — ≥ 50% ОЦК / ≥ 2500 мл: протокол массивной трансфузии, решение о хирургии не позднее 20 минут</b>';
+   else if(l>=1500||pct>=25) parts+='<br><b style="color:var(--bad)">Массивная кровопотеря — ≥ 1500 мл (25–30% ОЦК): начинать протокол массивной трансфузии</b>';
+   else parts+='<br>Кровопотеря промежуточная (10–25% ОЦК): утеротоники, инфузия 30 мл/кг, контроль гемостаза каждые 30 минут';
+  }
+ }
+ if(hr>0&&sbp>0){
+  var shi=hr/sbp;
+  parts+='<br>Шоковый индекс: <b>'+shi.toFixed(2)+'</b> — ';
+  if(shi>1.4) parts+='<b style="color:var(--bad)">&gt; 1,4: высокая специфичность неблагоприятных материнских исходов</b>';
+  else if(shi>1.0) parts+='<b style="color:var(--bad)">&gt; 1,0: признак массивного кровотечения, прогноз потребности в трансфузии</b>';
+  else if(shi>=0.9) parts+='пограничное значение';
+  else parts+='в пределах нормы после родов (0,7–0,9)';
+ }
+ show(parts);
+}
+</script>
+<script>
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  navigator.serviceWorker.register('sw.js').catch(function(){});
+}
+</script>
+</body>
+</html>
