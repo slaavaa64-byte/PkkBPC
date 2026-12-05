@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b62d6">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>ТМА при беременности — диагностический алгоритм</title>
+<style>
+:root{--bg:#f4f6f9;--card:#ffffff;--text:#18202b;--muted:#5c6875;--accent:#0b62d6;--accent2:#084aa8;--border:#d8e0e8;--res:#eaf3ff;--bad:#c0392b;--warn:#b7791f;--ok:#1e7e34}
+[data-theme="dark"]{--bg:#12161d;--card:#1b222b;--text:#e7edf4;--muted:#9aa6b3;--accent:#5aa9ff;--accent2:#8cc2ff;--border:#2a3542;--res:#16283d;--bad:#ff8a80;--warn:#ffd54f;--ok:#7bd88f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;line-height:1.5}
+header{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;border-bottom:1px solid var(--border)}
+header a{color:var(--muted);text-decoration:none;font-size:14px}
+.theme-btn{background:none;border:1px solid var(--border);border-radius:8px;padding:6px 10px;cursor:pointer;font-size:16px}
+main{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:1.35rem;margin:12px 0}
+h2{font-size:1.05rem;margin:22px 0 10px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:16px}
+label{display:block;margin:12px 0 4px;font-weight:600;font-size:14px}
+select,input{width:100%;padding:9px 10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font-size:15px}
+.chk label{display:flex;align-items:flex-start;gap:8px;font-weight:400;font-size:14.5px;margin:8px 0;cursor:pointer}
+.chk input{width:auto;flex:none;margin-top:3px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+button{padding:10px 16px;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--text);cursor:pointer;font-size:14px}
+.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+[data-theme="dark"] .primary{color:#0b1220}
+.result{display:none;margin-top:14px;padding:12px;border-radius:10px;background:var(--res);border:1px solid var(--border)}
+.result ul{margin:6px 0;padding-left:18px}
+.result li{margin:8px 0}
+.info{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 16px;font-size:14px;color:var(--muted)}
+.info b{color:var(--text)}
+.disclaimer{font-size:12px;color:var(--muted)}
+.sub{margin:16px 0 2px;font-weight:700;font-size:14px;color:var(--accent2)}
+.labhead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:12px 0 2px}
+.labhead b{color:var(--text)}
+.labcount{font-size:12px;color:var(--muted);font-weight:400;white-space:nowrap}
+.labcount.done{color:var(--ok);font-weight:700}
+.syncmark{display:none;font-size:11px;font-weight:400;color:var(--ok);margin-left:8px;white-space:nowrap}
+.syncmark.on{display:inline}
+.hidden{display:none}
+.stepnum{display:inline-block;background:var(--accent);color:#fff;border-radius:50%;min-width:26px;height:26px;text-align:center;line-height:26px;font-weight:700;margin-right:6px}
+.note{font-size:13px;color:var(--muted);margin-top:8px}
+</style>
+</head>
+<body>
+<header><a href="index.html">&#8592; Все калькуляторы</a><button class="theme-btn" onclick="toggleTheme()" aria-label="Сменить тему">&#127769;</button></header>
+<main data-calc="tma">
+<h1>ТМА при беременности — диагностический алгоритм</h1>
+<div class="card">
+<p style="margin-top:0">Пошаговый поиск и исключение причин тромботической микроангиопатии (ТМА) при беременности и в послеродовом периоде — по алгоритму международной рабочей группы (Fakhouri F. et al., <i>Blood</i> 2020;136:2103–2117). Отмечайте выполненные проверки и найденные признаки — калькулятор подскажет текущий вердикт и тактику.</p>
+
+<div class="sub"><span class="stepnum">0</span>Критерии диагноза ТМА</div>
+<div class="chk">
+<label for="pl"><input type="checkbox" id="pl" value="да"> Тромбоциты &lt; 100×10⁹/л</label>
+<label for="hb"><input type="checkbox" id="hb" value="да"> Гемоглобин &lt; 10 г/дл</label>
+<label for="ldh"><input type="checkbox" id="ldh" value="да"> ЛДГ &gt; 1,5 верхней границы нормы</label>
+<label for="hap"><input type="checkbox" id="hap" value="да"> Гаптоглобин не определяется</label>
+<label for="coombs"><input type="checkbox" id="coombs" value="да"> Прямой антиглобулиновый тест (Кумбса) отрицательный</label>
+<label for="sch"><input type="checkbox" id="sch" value="да"> Шизоциты на мазке крови</label>
+<label for="biop"><input type="checkbox" id="biop" value="да"> Признаки ТМА в биопсии почки (или другого органа)</label>
+<p class="note">Нужны все лабораторные критерии и хотя бы один из двух последних. Диагноз ТМА в беременности ставится только по этой комбинации — иначе алгоритм неприменим.</p>
+</div>
+
+<div class="sub"><span class="stepnum">1</span>Клинический контекст: PE/E и HELLP<span class="syncmark" id="syncc1">&#10003; контур закрыт</span></div>
+<div class="chk">
+<label for="bp"><input type="checkbox" id="bp" value="да"> АД &gt; 140/90 мм рт. ст.</label>
+<label for="prot"><input type="checkbox" id="prot" value="да"> Протеинурия &gt; 0,3 г/сут</label>
+<label for="alt"><input type="checkbox" id="alt" value="да"> АСТ и/или АЛТ &gt; 3 НГН</label>
+<label for="sflthi"><input type="checkbox" id="sflthi" value="да"> sFlt-1/PlGF &gt; 85 (до 34 нед) или &gt; 110 (от 34 нед)</label>
+<label for="sfltlo"><input type="checkbox" id="sfltlo" value="да"> sFlt-1/PlGF &lt; 85 (против PE/HELLP)</label>
+<label for="scrtn"><input type="checkbox" id="scrtn" value="да"> Измерены креатинин и тропонин</label>
+</div>
+<p class="note">Креатинин и тропонин измеряются у всех при постановке диагноза ТМА. При недоступности sFlt-1/PlGF диагноз PE/HELLP опирается на клинику. Шкалы <a href="plasmic.html">PLASMIC</a> и French помогают предсказать дефицит ADAMTS13, но у беременных не валидированы.</p>
+
+<div class="sub"><span class="stepnum">2</span>ADAMTS13<span class="syncmark" id="syncc2">&#10003; контур закрыт</span></div>
+<label for="adamts">Активность ADAMTS13</label>
+<select id="adamts" onchange="antiSwitch()">
+<option value="">— не введено —</option>
+<option value="na">Не доступна / результат не готов</option>
+<option value="sev">&lt; 20% — тяжёлый дефицит</option>
+<option value="mid">20–40% — снижена, детектируется</option>
+<option value="norm">≥ 40% — норма</option>
+</select>
+<div id="antiwrap" class="hidden">
+<label for="anti">Антитела к ADAMTS13</label>
+<select id="anti">
+<option value="na">Не готовы</option>
+<option value="pos">Положительны</option>
+<option value="neg">Отрицательны</option>
+</select>
+</div>
+<p class="note">Порог &lt; 20% предложен рабочей группой и может варьировать между лабораториями. В нормальной беременности активность ADAMTS13 физиологически снижается примерно на 50% от второго триместра до родов; при PE/HELLP и aHUS она также может быть 20–40%, но остаётся детектируемой.</p>
+
+<div class="sub"><span class="stepnum">3</span>Исключить кровотечение и сепсис<span class="syncmark" id="syncc3">&#10003; контур закрыт</span></div>
+<div class="chk">
+<label for="pph"><input type="checkbox" id="pph" value="да"> Послеродовое кровотечение как вероятная причина</label>
+<label for="sep"><input type="checkbox" id="sep" value="да"> Сепсис как вероятная причина</label>
+</div>
+
+<div class="sub"><span class="stepnum">4</span>ДВС и аутоиммунитет<span class="syncmark" id="syncc4">&#10003; контур закрыт</span></div>
+<div class="chk">
+<label for="dic"><input type="checkbox" id="dic" value="да"> Лабораторные признаки ДВС (ПТ удлинён, фактор V снижен, фибриноген ↓, D-димеры ↑)</label>
+<label for="auto1"><input type="checkbox" id="auto1" value="да"> ANA и/или анти-нДНК положительны</label>
+<label for="auto2"><input type="checkbox" id="auto2" value="да"> Антифосфолипидные антитела положительны (анти-кардиолипин, анти-β2GPI, волчаночный антикоагулянт)</label>
+</div>
+<p class="note">ДВС не характерен для ТМА — его признаки указывают на альтернативный диагноз. Положительные аутоиммунные тесты требуют мультидисциплинарной оценки (СВЛ, CAPS) — таким состояниям нужны срочные иммуносупрессивная и/или антикоагулянтная терапия.</p>
+
+<div class="sub"><span class="stepnum">5</span>Дефициты витаминов и железа<span class="syncmark" id="syncc5">&#10003; контур закрыт</span></div>
+<div class="chk">
+<label for="vit"><input type="checkbox" id="vit" value="да"> Дефицит фолата (B9) и/или B12 подтверждён</label>
+<label for="iron"><input type="checkbox" id="iron" value="да"> Дефицит железа (объясняет низкие ретикулоциты при гемолизе)</label>
+</div>
+<p class="note">Дефицит B9/B12 может полностью имитировать ТМА, в том числе при беременности. Низкие ретикулоциты при гемолизе сами по себе не признак ТМА, если есть дефицит железа.</p>
+
+<div class="sub"><span class="stepnum">6</span>Кобаламин C (опционально)<span class="syncmark" id="syncc6">&#10003; контур закрыт</span></div>
+<div class="chk">
+<label for="cob"><input type="checkbox" id="cob" value="да"> Гомоцистеин и/или метилмалоновая кислота повышены; ± вариант гена MMACHC</label>
+</div>
+<p class="note">Шаги 6–8 выполняются выборочно, по решению врача.</p>
+
+<div class="sub"><span class="stepnum">7</span>STEC-HUS (опционально)<span class="syncmark" id="syncc7">&#10003; контур закрыт</span></div>
+<div class="chk">
+<label for="stex"><input type="checkbox" id="stex" value="да"> ПЦР на гены шига-токсина в кале положительна; ± свободный Stx / антиген O157 / серология LPS к серогруппам STEC</label>
+</div>
+
+<div class="sub"><span class="stepnum">8</span>ТМА, не связанная с беременностью (опционально)<span class="syncmark" id="syncc8">&#10003; контур закрыт</span></div>
+<div class="chk">
+<label for="drugs"><input type="checkbox" id="drugs" value="да"> Лекарства как вероятная причина</label>
+<label for="infec"><input type="checkbox" id="infec" value="да"> Инфекции как вероятная причина</label>
+<label for="malig"><input type="checkbox" id="malig" value="да"> Злокачественное новообразование как вероятная причина</label>
+</div>
+
+<div class="sub"><span class="stepnum">9</span>aHUS — диагноз по исключению<span class="syncmark" id="syncc9">&#10003; контур закрыт</span></div>
+<div class="chk">
+<label for="excl"><input type="checkbox" id="excl" value="да"> Все диагнозы шагов 1–8 исключены с разумной клинической вероятностью</label>
+<label for="cpanel"><input type="checkbox" id="cpanel" value="да"> Комплемент-панель отправлена: C3, C4, факторы H, I, B; антитела к фактору H; секвенирование генов FH, FI, MCP, C3, FB</label>
+</div>
+<p class="note">Результаты комплемент-панели <b>не требуются</b> для диагноза и начала лечения aHUS: нормальные тесты не исключают aHUS, а снижение C3/C4 не равно aHUS (активация комплемента бывает транзиторной при любой ТМА). Панель полезна ретроспективно: anti-FH определяет иммуносупрессию, генетика — решения об отмене анти-C5.</p>
+
+<div class="sub"><span class="stepnum">10</span>Тактика плазмообмена (Figure 3)</div>
+<div class="chk">
+<label for="pexcrit"><input type="checkbox" id="pexcrit" value="да"> Атипичная картина PE/HELLP с угрожающими жизни неврологическими (судороги, нарушение сознания, кома) или кардиальными (тропонин, ЭКГ, функция сердца) признаками</label>
+<label for="pllow"><input type="checkbox" id="pllow" value="да"> Выраженная тромбоцитопения (&lt; 30×10⁹/л)</label>
+<label for="noimpr"><input type="checkbox" id="noimpr" value="да"> 24–72 ч наблюдения: тромбоцитопения/гемолиз без улучшения и снижение креатинина менее чем на 25%</label>
+<label for="pexstarted"><input type="checkbox" id="pexstarted" value="да"> Плазмообмен уже начат</label>
+<label for="anuria"><input type="checkbox" id="anuria" value="да"> Анурия/тяжёлая олигурия на фоне послеродового кровотечения</label>
+<label for="pltx"><input type="checkbox" id="pltx" value="да"> Требуется переливание тромбоцитов (катетер для ПЭ, кесарево сечение)</label>
+</div>
+<p class="note">Стартовая доза — СЗП 60 мл/кг за сеанс; при подтверждённой ТТП — 1,0–1,5 ОЦК. Польза плазмообмена доказана только при ТТП, связанной с дефицитом ADAMTS13 (иммунной). Блок работает после нажатия «Проанализировать».</p>
+
+<div class="sub"><span class="stepnum">11</span>Тактика специфической терапии</div>
+<p class="note" style="margin-top:4px">Блоки активируются, когда диагноз подтверждён: ТТП — при ADAMTS13 &lt; 20% (шаг 2), aHUS — после исключения всех альтернатив (шаг 9). Отмечайте уже выполненные пункты — калькулятор покажет остаточный план терапии и мониторинга.</p>
+<div class="chk">
+<label for="ttpex"><input type="checkbox" id="ttpex" value="да"> ТТП: плазмообмен идёт в режиме 1,0–1,5 ОЦК (СЗП 40–60 мл/кг за сеанс)</label>
+<label for="ttpcs"><input type="checkbox" id="ttpcs" value="да"> ТТП: кортикостероиды назначены (пульс метилпреднизолона или 1 мг/кг/сут с плановой отменой за 2–3 месяца)</label>
+<label for="ttpis"><input type="checkbox" id="ttpis" value="да"> ТТП: обсуждается иммуносупрессия (азатиоприн, ингибиторы кальциневрина, ритуксимаб)</label>
+<label for="ttprefr"><input type="checkbox" id="ttprefr" value="да"> ТТП: рефрактерность — нет ответа на ПЭ и ГКС либо страдание матери/плода</label>
+<label for="ttpresp"><input type="checkbox" id="ttpresp" value="да"> ТТП: ответ достигнут — тромбоциты нормализуются, ЛДГ снижается</label>
+<label for="ttpgen"><input type="checkbox" id="ttpgen" value="да"> ТТП: при отрицательных антителах направлены повторный тест ADAMTS13 и мутационная диагностика</label>
+<label for="ttpproph"><input type="checkbox" id="ttpproph" value="да"> Врождённая ТТП: профилактические инфузии плазмы 10–15 мл/кг каждые 10–21 день назначены</label>
+<label for="ttpsplit"><input type="checkbox" id="ttpsplit" value="да"> Профилактика адаптирована: с ~20 недель объём/частота увеличены; в III триместре решён вопрос о лечебном ПЭ против гиперволемии</label>
+<label for="ahusstart"><input type="checkbox" id="ahusstart" value="да"> aHUS: анти-C5 (экулизумаб) начат, плазмообмен отменён</label>
+<label for="ahuscomp"><input type="checkbox" id="ahuscomp" value="да"> aHUS: организован контроль блокады терминального комплемента (CH50 / растворимый C5b-9 по графику введения)</label>
+<label for="ahusdose"><input type="checkbox" id="ahusdose" value="да"> aHUS: оценена достаточность дозы и частоты при беременности (объём распределения, синтез C5, потери с протеинурией)</label>
+<label for="ahusresp"><input type="checkbox" id="ahusresp" value="да"> aHUS: ответ — тромбоциты растут, гемолиз снижается, креатинин/потребность в диализе уменьшаются</label>
+<label for="ahusfh"><input type="checkbox" id="ahusfh" value="да"> aHUS: выявлены антитела к фактору H — обсуждается иммуносупрессия (циклофосфамид, ритуксимаб)</label>
+<label for="ahusgen"><input type="checkbox" id="ahusgen" value="да"> aHUS: генетика комплемента выполнена (FH, FI, MCP, C3, FB) — результат получен</label>
+<label for="ahusstop"><input type="checkbox" id="ahusstop" value="да"> aHUS: обсуждается продолжительность терапии и вопрос об отмене анти-C5 (индивидуальное решение)</label>
+<label for="ahuspost"><input type="checkbox" id="ahuspost" value="да"> aHUS: роды состоялись — план клинико-лабораторного наблюдения до 3–4 месяцев после родов</label>
+</div>
+
+<div class="sub" style="margin-top:26px"><span class="stepnum">L</span>Лабораторный объём исследования при подозрении на ТМА</div>
+<p class="note">Сводный план обследования по Figure 2 и Figure 3 статьи. Отметки не влияют на вердикт алгоритма — это контроль полноты диагностического контура, и они попадают в файл «Сохранить результат». Когда лабораторный контур шага закрыт, у заголовка шага появляется метка «&#10003; контур закрыт».</p>
+
+<div class="labgroup">
+<div class="labhead"><b>Группа A — первая линия: отправить всем при подозрении на ТМА</b><span class="labcount" id="cntA">0 из 11</span></div>
+<div class="chk">
+<label for="lab_a_plt"><input type="checkbox" id="lab_a_plt" value="да" data-group="A"> КЛК: тромбоциты, гемоглобин, ретикулоциты, MCV</label>
+<label for="lab_a_sch"><input type="checkbox" id="lab_a_sch" value="да" data-group="A"> Мазок периферической крови на шизоциты</label>
+<label for="lab_a_ldh"><input type="checkbox" id="lab_a_ldh" value="да" data-group="A"> ЛДГ и гаптоглобин</label>
+<label for="lab_a_coombs"><input type="checkbox" id="lab_a_coombs" value="да" data-group="A"> Прямой антиглобулиновый тест (Кумбса)</label>
+<label for="lab_a_cr"><input type="checkbox" id="lab_a_cr" value="да" data-group="A"> Креатинин и диурез</label>
+<label for="lab_a_trop"><input type="checkbox" id="lab_a_trop" value="да" data-group="A"> Тропонин</label>
+<label for="lab_a_ast"><input type="checkbox" id="lab_a_ast" value="да" data-group="A"> АСТ и АЛТ</label>
+<label for="lab_a_bppr"><input type="checkbox" id="lab_a_bppr" value="да" data-group="A"> АД и протеинурия</label>
+<label for="lab_a_coag"><input type="checkbox" id="lab_a_coag" value="да" data-group="A"> Коагулограмма: ПТ/МНО, фибриноген, D-димер, фактор V</label>
+<label for="lab_a_bc"><input type="checkbox" id="lab_a_bc" value="да" data-group="A"> Посевы крови и мочи</label>
+<label for="lab_a_gk"><input type="checkbox" id="lab_a_gk" value="да" data-group="A"> Группа крови и совместимость; заготовка СЗП под возможный плазмообмен</label>
+</div>
+<p class="note">Коагулограмма нужна не для диагноза ТМА, а чтобы исключить ДВС: его наличие — аргумент против ТМА.</p>
+</div>
+
+<div class="labgroup">
+<div class="labhead"><b>Группа B — взять до первого сеанса плазмообмена</b><span class="labcount" id="cntB">0 из 4</span></div>
+<div class="chk">
+<label for="lab_b_adamts"><input type="checkbox" id="lab_b_adamts" value="да" data-group="B"> ADAMTS13 срочно</label>
+<label for="lab_b_anti"><input type="checkbox" id="lab_b_anti" value="да" data-group="B"> Антитела к ADAMTS13</label>
+<label for="lab_b_sflt"><input type="checkbox" id="lab_b_sflt" value="да" data-group="B"> sFlt-1/PlGF — до плазмообмена и родоразрешения</label>
+<label for="lab_b_comp"><input type="checkbox" id="lab_b_comp" value="да" data-group="B"> Комплемент начальной фазы: C3, C4, факторы H, I, B</label>
+</div>
+<p class="note">ПЭ и перелитая СЗП искажают сывороточные уровни этих показателей — кровь на них забирают до старта плазмотерапии.</p>
+</div>
+
+<div class="labgroup">
+<div class="labhead"><b>Группа C — второй контур (шаги 4–9)</b><span class="labcount" id="cntC">0 из 6</span></div>
+<div class="chk">
+<label for="lab_c_auto"><input type="checkbox" id="lab_c_auto" value="да" data-group="C"> Аутоиммунная панель: ANA, анти-нДНК, анти-кардиолипин, анти-&#946;2GPI, волчаночный антикоагулянт</label>
+<label for="lab_c_vit"><input type="checkbox" id="lab_c_vit" value="да" data-group="C"> B9, B12 и железо</label>
+<label for="lab_c_cob"><input type="checkbox" id="lab_c_cob" value="да" data-group="C"> Гомоцистеин и метилмалоновая кислота; &#177; ген MMACHC</label>
+<label for="lab_c_stx"><input type="checkbox" id="lab_c_stx" value="да" data-group="C"> ПЦР кала на шига-токсин; &#177; иммунохроматография / антиген O157 / серология LPS</label>
+<label for="lab_c_mri"><input type="checkbox" id="lab_c_mri" value="да" data-group="C"> Визуализация почек (исключение кортикального некроза) — при показаниях</label>
+<label for="lab_c_np"><input type="checkbox" id="lab_c_np" value="да" data-group="C"> Клиническое исключение ТМА, не связанной с беременностью</label>
+</div>
+</div>
+
+<div class="labgroup">
+<div class="labhead"><b>Группа D — расширенная комплемент-панель и генетика (шаг 9)</b><span class="labcount" id="cntD">0 из 3</span></div>
+<div class="chk">
+<label for="lab_d_f"><input type="checkbox" id="lab_d_f" value="да" data-group="D"> Уровни факторов комплемента H, I, B</label>
+<label for="lab_d_afh"><input type="checkbox" id="lab_d_afh" value="да" data-group="D"> Антитела к фактору H</label>
+<label for="lab_d_gen"><input type="checkbox" id="lab_d_gen" value="да" data-group="D"> Секвенирование генов FH, FI, MCP, C3, FB</label>
+</div>
+<p class="note">Для диагноза aHUS и старта анти-C5 панель не нужна. Она берётся ради трёх вещей: антитела к фактору H &#8594; иммуносупрессия; патогенный вариант ретроспективно подтверждает aHUS; генетика &#8594; решение об отмене анти-C5.</p>
+</div>
+
+<div class="labgroup">
+<div class="labhead"><b>Группа E — если срочный ADAMTS13 недоступен: параметры PLASMIC/French</b><span class="labcount" id="cntE">0 из 5</span></div>
+<div class="chk">
+<label for="lab_e_plt"><input type="checkbox" id="lab_e_plt" value="да" data-group="E"> Тромбоциты &lt; 30×10&#8313;/л</label>
+<label for="lab_e_cr"><input type="checkbox" id="lab_e_cr" value="да" data-group="E"> Креатинин &lt; 200 мкмоль/л</label>
+<label for="lab_e_inr"><input type="checkbox" id="lab_e_inr" value="да" data-group="E"> МНО &lt; 1,3</label>
+<label for="lab_e_mcv"><input type="checkbox" id="lab_e_mcv" value="да" data-group="E"> MCV &lt; 86,5 фл</label>
+<label for="lab_e_hem"><input type="checkbox" id="lab_e_hem" value="да" data-group="E"> Маркеры гемолиза: ЛДГ, гаптоглобин, ретикулоциты</label>
+</div>
+<p class="note">Шкалы <a href="plasmic.html">PLASMIC</a> и French помогают предсказать дефицит ADAMTS13, но у беременных не валидированы.</p>
+</div>
+
+<div class="labgroup">
+<div class="labhead"><b>Группа F — контроль динамики через 24–72 ч</b><span class="labcount" id="cntF">0 из 3</span></div>
+<div class="chk">
+<label for="lab_f_plt"><input type="checkbox" id="lab_f_plt" value="да" data-group="F"> Динамика: тромбоциты выросли</label>
+<label for="lab_f_hem"><input type="checkbox" id="lab_f_hem" value="да" data-group="F"> Динамика: маркеры гемолиза улучшились (ЛДГ &#8595;, гаптоглобин &#8593;)</label>
+<label for="lab_f_cr"><input type="checkbox" id="lab_f_cr" value="да" data-group="F"> Динамика: креатинин снизился &#8805; 25%</label>
+</div>
+<p class="note">Нет динамики ни по одному критерию — показание к старту ПЭ (шаг 10, блок «Плазмообмен»).</p>
+</div>
+
+<div class="btns">
+<button class="primary" onclick="calc()">Проанализировать</button>
+<button onclick="saveResult()">Сохранить результат</button>
+<button onclick="resetForm()">Сбросить</button>
+</div>
+<div id="result" class="result"></div>
+</div>
+
+<div class="info">
+<b>Типичные сроки.</b> ТТП чаще всего возникает во II–III триместрах; aHUS — в ¾ случаев в послеродовом периоде (до 3 месяцев): ТМА после неосложнённых родов сама по себе очень характерна для aHUS. PE/E и HELLP — III триместр и послеродовой период.<br><br>
+<b>Два краеугольных камня подхода.</b> Первый — срочно подтвердить или исключить ТТП по активности ADAMTS13 (жизнеугрожающее состояние). Второй — срочно распознать комплемент-опосредованный aHUS, чтобы начать специфическое лечение; надёжного диагностического теста aHUS нет, диагноз ставится по исключению.<br><br>
+<b>Показания к плазмообмену на старте</b> (после забора крови на sFlt-1/PlGF, комплемент и ADAMTS13): (а) атипичная картина PE/HELLP с угрожающими жизни неврологическими (судороги, нарушение сознания, кома) или кардиальными (тропонин, ЭКГ-изменения, нарушение функции сердца) признаками и выраженной тромбоцитопенией (&lt; 30×10⁹/л) — ПЭ как при острой ТТП до получения результата ADAMTS13; (б) во всех остальных случаях — после 24–72 ч наблюдения в ОРИТ, если тромбоцитопения и гемолиз не улучшаются и креатинин не снижается на ≥ 25%. Завершив диагностику, ПЭ продолжают только при ТТП (и редком CAPS); при aHUS ПЭ отменяют и переходят на анти-C5.<br><br>
+<b>Кортикальный некроз почек.</b> При ТМА на фоне тяжёлого послеродового кровотечения с анурией/выраженной олигурией стоит исключить кортикальный некроз (МРТ), чтобы избежать ненужного специфического лечения: гемолиз и тромбоцитопения при нём проходят спонтанно, функцию почек вернуть нельзя.<br><br>
+<b>Режимы плазмотерапии.</b> Острая ТТП — ПЭ 1,0–1,5 ОЦК (СЗП 40–60 мл/кг за сеанс); стартовая тактика по Figure 3 — СЗП 60 мл/кг за сеанс. Врождённая ТТП — профилактические инфузии плазмы 10–15 мл/кг каждые 10–21 день; с ~20 недель объём и частоту увеличивают, в III триместре может потребоваться лечебный ПЭ для профилактики гиперволемии; цели — нормотромбоцитемия, отсутствие гемолиза, ADAMTS13 &gt; 20%; родоразрешение ~37 нед. При анурии после послеродового кровотечения ПЭ не начинают до исключения кортикального некроза почек.<br><br>
+<b>Лечение ТТП.</b> Полный ответ 80–90%. Стандарт — плазмообмен (1,0–1,5 ОЦК; СЗП 40–60 мл/кг) с кортикостероидами (пульс метилпреднизолона или 1 мг/кг/сут с отменой за 2–3 месяца). Каплацизумаб при беременности не применяется (данных нет). Ритуксимаб — только при рефрактерном течении; данные ограничены.<br><br>
+<b>Лечение aHUS.</b> Анти-C5 (экулизумаб): в литературе &gt; 35 случаев при беременности/послеродовом периоде, ~90% ремиссий. Беременность может требовать увеличенной дозы и/или частоты (больший объём распределения, повышенный синтез C5, потери с протеинурией) — необходим контроль блокады терминального комплемента. Генетические варианты комплемента — фактор риска рецидива после отмены терапии.
+</div>
+<p class="disclaimer">Алгоритм построен по: Fakhouri F. et al. Management of thrombotic microangiopathy in pregnancy and postpartum: report from an international working group. Blood 2020;136(19):2103–2117. Результат предназначен для справки и не заменяет клиническую оценку; ведение таких пациенток — в третичном центре с мультидисциплинарной командой.</p>
+</main>
+<script>
+function toggleTheme(){var c=document.documentElement.getAttribute('data-theme');setTheme(c==='dark'?'light':'dark');}
+function setTheme(t){document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('theme',t)}catch(e){}var b=document.querySelector('.theme-btn');if(b)b.textContent=t==='dark'?String.fromCharCode(0x2600,0xFE0F):String.fromCharCode(0x1F319);}
+(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
+if(!t)t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';
+document.documentElement.setAttribute('data-theme',t);})();
+window.addEventListener('DOMContentLoaded',function(){var b=document.querySelector('.theme-btn');if(b)b.textContent=document.documentElement.getAttribute('data-theme')==='dark'?String.fromCharCode(0x2600,0xFE0F):String.fromCharCode(0x1F319);});
+function cb(id){return document.getElementById(id).checked;}
+function show(html){var r=document.getElementById('result');r.style.display='block';r.innerHTML=html;}
+function antiSwitch(){var v=document.getElementById('adamts').value;document.getElementById('antiwrap').classList.toggle('hidden',v!=='sev');}
+function saveResult(){
+ var lines=[];lines.push('Калькулятор: '+document.title);lines.push('Дата: '+new Date().toLocaleString('ru-RU'));lines.push('');
+ document.querySelectorAll('main label[for]').forEach(function(l){
+  var id=l.getAttribute('for');var el=document.getElementById(id);if(!el)return;
+  if(el.type==='checkbox'){if(el.checked)lines.push(l.textContent+': да');return;}
+ });
+ ['adamts','anti'].forEach(function(id){var el=document.getElementById(id);if(el.value)lines.push(el.previousElementSibling?el.previousElementSibling.textContent+': '+el.options[el.selectedIndex].text:'');});
+ var r=document.getElementById('result');
+ if(r&&r.style.display!=='none'){lines.push('');lines.push('Вердикт:');lines.push(r.innerText);}
+ var blob=new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'});
+ var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+ a.download=new Date().toISOString().slice(0,10)+'-tma.txt';
+ document.body.appendChild(a);a.click();a.remove();
+}
+function resetForm(){
+ document.querySelectorAll('main input[type=checkbox]').forEach(function(e){e.checked=false;});
+ var a=document.getElementById('adamts');a.value='';antiSwitch();
+ var an=document.getElementById('anti');an.value='na';
+ var r=document.getElementById('result');r.style.display='none';r.innerHTML='';
+ labSyncAll();
+}
+var STEP2LAB={1:['lab_b_sflt'],2:['lab_b_adamts','lab_b_anti'],3:['lab_a_bc'],4:['lab_a_coag','lab_c_auto'],5:['lab_c_vit'],6:['lab_c_cob'],7:['lab_c_stx'],8:['lab_c_np'],9:['lab_b_comp']};
+function labSyncAll(){
+ var gs=['A','B','C','D','E','F'];
+ gs.forEach(function(g){
+  var boxes=document.querySelectorAll('main input[type=checkbox][data-group="'+g+'"]');
+  var n=0;boxes.forEach(function(b){if(b.checked)n++;});
+  var el=document.getElementById('cnt'+g);
+  if(el){el.textContent=n+' из '+boxes.length;el.className='labcount'+(boxes.length>0&&n===boxes.length?' done':'');}
+ });
+ Object.keys(STEP2LAB).forEach(function(s){
+  var el=document.getElementById('syncc'+s);if(!el)return;
+  var on=STEP2LAB[s].every(function(x){var e=document.getElementById(x);return e&&e.checked;});
+  el.className='syncmark'+(on?' on':'');
+ });
+}
+(function(){
+ var init=function(){
+  labSyncAll();
+  document.querySelectorAll('main input[type=checkbox]').forEach(function(b){b.addEventListener('change',labSyncAll);});
+ };
+ if(document.readyState==='loading')window.addEventListener('DOMContentLoaded',init);else init();
+})();
+function calc(){
+ var lab=['pl','hb','ldh','hap','coombs'].filter(cb);
+ var src=(cb('sch')?1:0)+(cb('biop')?1:0);
+ if(lab.length<5||src===0){
+  var miss=[];
+  if(cb('pl')===false)miss.push('тромбоциты &lt; 100');
+  if(cb('hb')===false)miss.push('Hb &lt; 10 г/дл');
+  if(cb('ldh')===false)miss.push('ЛДГ &gt; 1,5 НГН');
+  if(cb('hap')===false)miss.push('гаптоглобин не определяется');
+  if(cb('coombs')===false)miss.push('прямой Кумбс отрицательный');
+  if(src===0)miss.push('шизоциты или биопсия');
+  show('<b style="color:var(--bad)">Критерии ТМА не подтверждены.</b> Не отмечено: '+miss.join('; ')+'. Алгоритм применяется только к подтверждённой ТМА.');
+  return;
+ }
+ var d=[]; // [название, тактика]
+ var peItems=[];if(cb('bp'))peItems.push('АД &gt; 140/90');if(cb('prot'))peItems.push('протеинурия &gt; 0,3 г/сут');if(cb('alt'))peItems.push('АСТ/АЛТ &gt; 3 НГН');if(cb('sflthi'))peItems.push('sFlt-1/PlGF повышено');
+ var pe=peItems.length>0;
+ if(pe)d.push(['<b>PE/E и HELLP</b> — наиболее вероятно ('+peItems.join('; ')+')',
+  'Быстрое родоразрешение + симптоматическое лечение (контроль АД, объём/электролиты, диализ по показаниям). При атипичной картине с угрожающими неврологическими или кардиальными признаками и тромбоцитами &lt; 30×10⁹/л — плазмообмен как при острой ТТП до результата ADAMTS13.']);
+ if(cb('sfltlo'))d.push(['<b>sFlt-1/PlGF &lt; 85</b> — против PE/HELLP','Ищите альтернативные диагнозы по нижеследующим шагам.']);
+ var ad=document.getElementById('adamts').value;
+ if(ad==='sev'){
+  var an=document.getElementById('anti').value,sub='';
+  if(an==='pos'){sub='ТТП приобретённая';}
+  else if(an==='neg'){sub='ТТП врождённая (синдром Апшоу–Шульмана)';}
+  else sub='ТТП (тип не уточнён — антитела в работе)';
+  d.push(['<b>'+sub+'</b> — ADAMTS13 &lt; 20%',
+  'Немедленный плазмообмен (1,0–1,5 ОЦК; СЗП 40–60 мл/кг) + кортикостероиды (1 мг/кг/сут с отменой за 2–3 месяца). Каплацизумаб при беременности не применяется. Родоразрешение — только при отсутствии ответа на ПЭ или страдании плода. Тромбоцитарные трансфузии избегать (если срочно нужны — одновременно с ПЭ).']);
+ }
+ if(ad==='mid')d.push(['<b>ADAMTS13 20–40%</b> — снижена, но детектируется','ТТП маловероятна: такой уровень бывает при PE/HELLP, aHUS и в нормальной беременности. Продолжайте обследование.']);
+ if(cb('pph'))d.push(['<b>Послеродовое кровотечение</b> как причина ТМА-паттерна','Протокол массивной трансфузии (см. калькулятор ПМТ). При анурии/выраженной олигурии исключите кортикальный некроз почек (МРТ): гемолиз и тромбоцитопения при нём проходят спонтанно, специфического лечения функции почек нет.']);
+ if(cb('sep'))d.push(['<b>Сепсис</b> как причина','Контроль источника, антибактериальная терапия; ТМА-паттерн должен разрешаться на фоне лечения сепсиса.']);
+ if(cb('dic'))d.push(['<b>ДВС-синдром</b>','ДВС не характерен для ТМА — пересмотрите диагноз и лечите причину ДВС.']);
+ var au=[];if(cb('auto1'))au.push('ANA/анти-нДНК');if(cb('auto2'))au.push('антифосфолипидные антитела');
+ if(au.length)d.push(['<b>ТМА при аутоиммунном заболевании</b> ('+au.join('; ')+')','СВЛ/CAPS требуют срочной терапии: высокие дозы ГКС, антикоагуляция; при CAPS — плазмообмен и циклофосфамид. Мультидисциплинарная оценка.']);
+ if(cb('vit'))d.push(['<b>Дефицит B9/B12</b> — имитатор ТМА','Коррекция дефицита; картина ТМА может полностью имитироваться дефицитом витаминов.']);
+ if(cb('iron'))d.push(['<b>Дефицит железа</b>','Объясняет низкие ретикулоциты при гемолизе; сам по себе не диагноз ТМА.']);
+ if(cb('cob'))d.push(['<b>Дефицит кобаламина C — HUS</b>','Требует генетического подтверждения (MMACHC); ведение с гематологом/специалистом по метаболическим заболеваниям.']);
+ if(cb('stex'))d.push(['<b>STEC-HUS</b>','Поддерживающая терапия; консультация инфекциониста по антибактериальной тактике.']);
+ var np=[];if(cb('drugs'))np.push('лекарства');if(cb('infec'))np.push('инфекции');if(cb('malig'))np.push('злокачественное новообразование');
+ if(np.length)d.push(['<b>ТМА, не связанная с беременностью</b> ('+np.join('; ')+')','Устраните причину (отмена препарата, лечение инфекции/онкологического заболевания).']);
+ var excl=cb('excl');
+ var ahus=false;
+ if(excl&&d.length===0)ahus=true;
+ if(ahus){
+  d.push(['<b>aHUS (комплемент-опосредованный) — диагноз по исключению</b>',
+  'Начать анти-C5 терапию (экулизумаб), плазмообмен отменить. Контроль блокады терминального комплемента: при беременности может требоваться увеличенная доза/частота. Комплемент-панель не нужна для старта лечения — нормальные результаты не исключают aHUS; генетика поможет в решении об отмене терапии и оценке риска рецидива.']);
+ }
+ var pex=[];
+ if(cb('pexcrit')&&cb('pllow')){
+  pex.push(['<b>Начать ПЭ сейчас</b>','СЗП 60 мл/кг за сеанс, как при острой ТТП, — не дожидаясь результата ADAMTS13 (кровь на ADAMTS13 отправлена до старта).']);
+ }else if(cb('noimpr')){
+  pex.push(['<b>Начать ПЭ</b>','24–72 ч наблюдения без улучшения. СЗП 60 мл/кг за сеанс; в первые 4–5 сеансов завершается дифференциальный диагноз — ПЭ лечит потенциальную ТТП.']);
+ }else if(!cb('pexstarted') && ad!=='sev'){
+  pex.push(['<b>ПЭ пока не показан</b>','Наблюдение 24–72 ч в ОРИТ: тромбоциты, маркеры гемолиза, креатинин. PE/E и HELLP разрешаются после родоразрешения; спонтанная динамика первых 48 ч после родов — ключ к решению.']);
+ }
+ if(cb('pexstarted'))pex.push(['<b>ПЭ уже начат — первые 4–5 сеансов</b>','За это время завершается дифференциальный диагноз. По завершении обследования ПЭ продолжают только при ТТП (и редком CAPS); при aHUS — отменяют и переключаются на анти-C5.']);
+ if(ad==='sev')pex.push(['<b>Продолжать ПЭ (ТТП)</b>','До ремиссии и в течение всей беременности ± иммуносупрессивная терапия. Быстрая нормализация тромбоцитов на ПЭ при отрицательных антителах — аргумент в пользу врождённой ТТП: после ремиссии переходят на профилактические инфузии плазмы 10–15 мл/кг каждые 10–21 день (объём/частота увеличиваются с ~20 нед; в III триместре — лечебный ПЭ против гиперволемии), поддерживают нормотромбоцитемию и ADAMTS13 &gt; 20%, родоразрешение ~37 нед.']);
+ if(ahus)pex.push(['<b>Отменить ПЭ (aHUS)</b>','Плазмообмен при aHUS эффективен лишь у половины пациенток; после исключения альтернативных диагнозов — переход на анти-C5.']);
+ if(cb('pph')&&cb('anuria'))pex.push(['<b style="color:var(--warn)">Сначала исключить кортикальный некроз почек</b>','МРТ или допплер: при некрозе коры ПЭ и ингибиторы комплемента не нужны — гемолиз и тромбоцитопения проходят спонтанно за ~7 дней, функцию почек вернуть нельзя.']);
+ if(cb('pltx'))pex.push(['<b style="color:var(--warn)">Тромбоцитарные трансфузии при ТТП</b>','Избегать: риск тромбоза и ухудшения неврологической симптоматики. Если срочно необходимы (катетер для ПЭ, кесарево) — вводить одновременно с сеансом ПЭ.']);
+ var treat=[];
+ var an2=document.getElementById('anti').value;
+ if(ad==='sev'){
+  if(!cb('ttpex'))treat.push(['<b>Старт: ПЭ в целевом режиме</b>','1,0–1,5 ОЦК (СЗП 40–60 мл/кг за сеанс) — продолжать до ремиссии и в течение всей беременности; первые 4–5 сеансов также закрывают дифференциальный диагноз.']);
+  else treat.push(['<b>ПЭ в целевом режиме — выполняется</b>','Продолжать до ремиссии и в течение всей беременности.']);
+  if(!cb('ttpcs'))treat.push(['<b>Кортикостероиды</b>','Пульс метилпреднизолона или преднизолон 1 мг/кг/сут с плановой отменой за 2–3 месяца — стандарт терапии иммунной ТТП.']);
+  else treat.push(['<b>Кортикостероиды — назначены</b>','Отмена за 2–3 месяца под контролем тромбоцитов и маркеров гемолиза.']);
+  if(cb('ttpis'))treat.push(['<b>Иммуносупрессия при беременности</b>','При положительных антителах к ADAMTS13 до родов выбор ограничен азатиоприном, ингибиторами кальциневрина и ритуксимабом. Ритуксимаб проникает через плаценту (активный транспорт через FcRn, особенно к концу III триместра); данные ограничены (обзор 231 беременности; серия из 90 живорождений с гематологическими отклонениями и мальформациями) — предпочтительны другие терапии, ритуксимаб оставляют для рефрактерного течения.']);
+  if(cb('ttprefr'))treat.push(['<b style="color:var(--warn)">Рефрактерное течение</b>','Нет ответа на ПЭ + ГКС либо страдание матери/плода — показано родоразрешение; после родов расширяется иммуносупрессия (включая ритуксимаб). Каплацизумаб при беременности не применяется — данных нет.']);
+  else treat.push(['<b>Родоразрешение при ТТП</b>','В отличие от PE/HELLP, роды показаны только при отсутствии ответа на ПЭ или страдании плода: сам диагноз ТТП не повод для досрочных родов.']);
+  if(!cb('ttpresp'))treat.push(['<b>Мониторинг</b>','Тромбоциты (цель — нормализация), маркеры гемолиза (ЛДГ, гаптоглобин), неврологический статус; тропонин при кардиальных признаках. Полный ответ достигается в 80–90% случаев.']);
+  else treat.push(['<b>Динамика положительная</b>','Продолжать ПЭ и ГКС до стойкой ремиссии; повторный тест ADAMTS13 и мутационная диагностика — после достижения ремиссии.']);
+  if(cb('ttpgen'))treat.push(['<b>Верификация врождённой ТТП</b>','Быстрая нормализация тромбоцитов на ПЭ при отрицательных антителах — аргумент в пользу врождённой формы: повторный тест ADAMTS13 и секвенирование гена ADAMTS13 после ремиссии.']);
+  if(an2==='neg'){
+   if(!cb('ttpproph'))treat.push(['<b>Врождённая ТТП: профилактика в следующей беременности</b>','Без плазмопрофилактики риск рецидива — 100%. Профилактические инфузии плазмы 10–15 мл/кг каждые 10–21 день с ~10 недель гестации (или сразу после установления беременности) — на протяжении всей беременности и послеродового периода.']);
+   else if(!cb('ttpsplit'))treat.push(['<b>Адаптация профилактики</b>','С ~20 недель объём и частоту инфузий увеличивают; в III триместре может потребоваться лечебный ПЭ для профилактики гиперволемии. Цели: нормотромбоцитемия, отсутствие гемолиза, ADAMTS13 &gt; 20%; родоразрешение ~37 недель.']);
+   else treat.push(['<b>Профилактика настроена</b>','Продолжать мониторинг: тромбоциты, гемолиз, серийные УЗИ роста плода; родоразрешение ~37 недель.']);
+  }
+ }else if(cb('ttpex')||cb('ttpcs')||cb('ttpis')||cb('ttprefr')){
+  treat.push(['<b style="color:var(--warn)">Терапия ТТП отмечена, но тяжёлый дефицит не подтверждён</b>','Шаг 11 по ТТП активен при ADAMTS13 &lt; 20% — отметьте соответствующий вариант в шаге 2.']);
+ }
+ if(ahus){
+  if(!cb('ahusstart'))treat.push(['<b>Старт: анти-C5 (экулизумаб)</b>','Начать анти-C5, плазмообмен отменить. В когорте из 22 пациенток с aHUS беременности ремиссия у всех 10 получавших анти-C5 против 6 из 12 без него; терминальная ХПН к 2 годам — 0% против 50%.']);
+  else treat.push(['<b>Анти-C5 — начат</b>','Плазмообмен отменён; ответ оценивайте по тромбоцитам, гемолизу и функции почек.']);
+  if(!cb('ahuscomp'))treat.push(['<b>Контроль блокады терминального комплемента</b>','Обязателен: измеряйте блокаду терминального комплемента (CH50 / растворимый C5b-9) по графику введения экулизумаба — это критерий достаточности терапии.']);
+  if(!cb('ahusdose'))treat.push(['<b>Достаточность дозы при беременности</b>','Может требоваться увеличенная доза и/или частота инфузий: больше объём распределения, повышен синтез C5, потери с протеинурией при нефротическом уровне — при недостаточной блокаде гемолиз сохраняется.']);
+  if(!cb('ahusresp'))treat.push(['<b>Мониторинг ответа</b>','Тромбоциты, маркеры гемолиза (ЛДГ), креатинин/потребность в диализе. В литературе &gt; 35 случаев анти-C5 при беременности/послеродовом периоде, ~90% гематологических и почечных ремиссий (цифра может быть завышена из-за bias публикаций в пользу успешных исходов).']);
+  if(cb('ahusfh'))treat.push(['<b>Антитела к фактору H</b>','Показана иммуносупрессия (циклофосфамид, ритуксимаб) в дополнение к анти-C5.']);
+  if(cb('ahusgen'))treat.push(['<b>Генетика комплемента получена</b>','Патогенный вариант — фактор риска рецидива после отмены терапии (негативный результат aHUS не исключает). Используется в индивидуальном решении о продолжении/отмене лечения.']);
+  if(!cb('ahusstop'))treat.push(['<b>Продолжительность терапии</b>','Сроки длительного лечения не определены — решение индивидуальное, генетика помогает принять решение об отмене. Профилактический анти-C5 при планировании беременности не рекомендуется; пациенткам, уже получающим анти-C5 до беременности (включая реципиентов почечного трансплантата), терапию обычно не отменяют.']);
+  else treat.push(['<b>План отмены обсуждается</b>','Помните: вариант гена комплемента — риск рецидива после отмены; перед новой беременностью целесообразна ремиссия ~12 месяцев со стабилизированной функцией почек.']);
+  if(!cb('ahuspost'))treat.push(['<b>Наблюдение после родов</b>','Тщательный клинико-лабораторный мониторинг до 3–4 месяцев после родов.']);
+ }else if(cb('ahusstart')||cb('ahuscomp')||cb('ahusstop')){
+  treat.push(['<b style="color:var(--warn)">Терапия aHUS отмечена, но диагноз не подтверждён</b>','aHUS ставится только после исключения шагов 1–8 — отметьте все исключения в шаге 9.']);
+ }
+
+ var labWarn=[];
+ if((cb('sflthi')||cb('sfltlo'))&&!cb('lab_b_sflt'))labWarn.push('sFlt-1/PlGF оценён в шаге 1, но пункт «sFlt-1/PlGF — до ПЭ и родоразрешения» не отмечен (группа B).');
+ if(ad!==''&&!cb('lab_b_adamts'))labWarn.push('активность ADAMTS13 указана в шаге 2, но пункт «ADAMTS13 срочно» не отмечен (группа B).');
+ if(ad==='sev'&&!cb('lab_b_anti'))labWarn.push('тяжёлый дефицит ADAMTS13 подтверждён, но антитела к ADAMTS13 не отмечены (группа B).');
+ if(cb('sep')&&!cb('lab_a_bc'))labWarn.push('сепсис отмечен как вероятная причина — не отмечены посевы крови и мочи (группа A).');
+ if(cb('dic')&&!cb('lab_a_coag'))labWarn.push('ДВС отмечен, но коагулограмма не отмечена (группа A).');
+ if((cb('auto1')||cb('auto2'))&&!cb('lab_c_auto'))labWarn.push('аутоиммунные тесты отмечены, но аутоиммунная панель не отмечена (группа C).');
+ if((cb('vit')||cb('iron'))&&!cb('lab_c_vit'))labWarn.push('дефициты витаминов/железа отмечены, но B9, B12 и железо не отмечены (группа C).');
+ if(cb('cob')&&!cb('lab_c_cob'))labWarn.push('дефицит кобаламина C отмечен, но гомоцистеин/ММА и MMACHC не отмечены (группа C).');
+ if(cb('stex')&&!cb('lab_c_stx'))labWarn.push('STEC-HUS отмечен, но ПЦР кала на шига-токсин не отмечена (группа C).');
+ if((cb('drugs')||cb('infec')||cb('malig'))&&!cb('lab_c_np'))labWarn.push('ТМА вне беременности отмечена, но пункт «клиническое исключение ТМА вне беременности» не отмечен (группа C).');
+ if((cb('excl')||cb('cpanel')||ahus)&&!cb('lab_b_comp'))labWarn.push('комплемент начальной фазы (C3, C4, факторы H, I, B) не отмечен (группа B).');
+ if(cb('cpanel')&&!(cb('lab_d_f')&&cb('lab_d_afh')&&cb('lab_d_gen')))labWarn.push('отправка комплемент-панели отмечена в шаге 9, но группа D закрыта не полностью.');
+ var fAll=cb('lab_f_plt')&&cb('lab_f_hem')&&cb('lab_f_cr');
+ var fAny=cb('lab_f_plt')||cb('lab_f_hem')||cb('lab_f_cr');
+ if(cb('noimpr')&&fAll)labWarn.push('конфликт отметок: одновременно отмечены отсутствие улучшения (шаг 10) и положительная динамика по всем критериям группы F — проверьте.');
+ else if(cb('noimpr')&&!fAny)labWarn.push('отсутствие улучшения (шаг 10) отмечено, но группа F (контроль динамики) не заполнена — убедитесь, что критерии оценены.');
+ else if(cb('noimpr'))labWarn.push('группа F заполнена частично — отметьте оценённые критерии динамики или снимите «отсутствие улучшения».');
+ var labClosed=[1,2,3,4,5,6,7,8].every(function(s){return STEP2LAB[s].every(function(x){return cb(x);});});
+ var out='<b>Критерии ТМА подтверждены.</b>';
+ if(cb('scrtn'))out+=' Креатинин и тропонин измерены.';
+ if(d.length){
+  out+='<ul>'+d.map(function(x){return '<li>'+x[0]+'<br><span style="font-size:13.5px">'+x[1]+'</span></li>';}).join('')+'</ul>';
+  var others=d.filter(function(x){return x[0].indexOf('aHUS (комплемент-опосредованный)')<0&&x[0].indexOf('sFlt-1/PlGF &lt; 85')<0;});
+  if(excl&&others.length>0)
+   out+='<b style="color:var(--warn)">Внимание:</b> отмечено исключение шагов 1–8, но найдены альтернативные диагнозы — aHUS нельзя поставить, пока они не сняты.';
+ }else if(excl){
+  /* уже обработано выше */
+ }else{
+  out+='<ul><li><b style="color:var(--warn)">Альтернативные диагнозы пока не подтверждены и не все исключены.</b> Продолжайте обследование по шагам. Если срочный ADAMTS13 недоступен — оцените <a href="plasmic.html">PLASMIC</a>/French и решайте вопрос о старте плазмообмена по показаниям (см. справку ниже).</li></ul>';
+ }
+ if(excl){
+  if(labClosed)out+='<ul><li><b style="color:var(--ok)">Лабораторный контур закрыт</b> — исследования шагов 1&#8211;8 отправлены, клиническое исключение альтернативных диагнозов (шаг 9) обосновано.</li></ul>';
+  else out+='<ul><li>Клиническое исключение шагов 1&#8211;8 отмечено; часть лабораторных контуров ещё не закрыта — проверьте блок лабораторного объёма.</li></ul>';
+ }
+ if(pex.length){
+  out+='<p style="margin:12px 0 4px"><b>Плазмообмен — лечебная тактика:</b></p><ul>'+pex.map(function(x){return '<li>'+x[0]+'<br><span style="font-size:13.5px">'+x[1]+'</span></li>';}).join('')+'</ul>';
+ }
+ if(treat.length){
+  out+='<p style="margin:12px 0 4px"><b>Специфическая терапия и мониторинг (шаг 11):</b></p><ul>'+treat.map(function(x){return '<li>'+x[0]+'<br><span style="font-size:13.5px">'+x[1]+'</span></li>';}).join('')+'</ul>';
+ }
+ if(labWarn.length){out+='<p style="margin:12px 0 4px"><b style="color:var(--warn)">Сверка с лабораторным блоком:</b></p><ul>'+labWarn.map(function(w){return '<li><b style="color:var(--warn)">'+w+'</b></li>';}).join('')+'</ul>';}
+ show(out);
+}
+</script>
+</body>
+</html>
